@@ -1,0 +1,24 @@
+# зависимости и сборка
+node_modules/
+dist/
+build/
+.cache/
+
+# секреты и локальные настройки
+.env
+.env.*
+!.env.example
+
+# ОС
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# редакторы
+.vscode/
+.idea/
+*.swp
+
+# логи и временные файлы
+*.log
+npm-debug.log*
