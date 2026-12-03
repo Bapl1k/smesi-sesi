@@ -1,78 +1,102 @@
-# Smesi Sesi
+# Smesi Sesi — сайт сервисного центра «Диполь»
 
-Учебный проект команды: статический сайт на **HTML + CSS + JavaScript**.
-Без сборки, без фреймворков и без зависимостей — открывается прямо в браузере.
+Учебный проект команды: статический сайт сервисного центра бытовой техники
+«Диполь» (г. Пермь). Сейчас это **этап 1 — HTML-заглушки**: вся вёрстка и
+клиентская логика есть, серверной части нет.
 
-## Структура проекта
+Сделано по техническому заданию `TZ-Dipol-final-v1.6.docx` (у заказчика).
+Стек — чистые **HTML + CSS + JavaScript**, без сборки, фреймворков и зависимостей:
+сайт открывается двойным кликом и лежит на GitHub Pages. Дальше по ТЗ — перенос
+вёрстки в собственную тему WordPress.
+
+## Что уже свёрстано
+
+| Страница | URL | Состояние |
+|---|---|---|
+| Главная | `/` | свёрстана, форма-заглушка |
+| Услуги и цены | `/services/` | свёрстана |
+| Статус ремонта | `/status/` | свёрстана |
+| О компании | `/about/` | свёрстана |
+| Гарантия | `/warranty/` | свёрстана |
+| Контакты | `/contacts/` | свёрстана |
+| Политика ПД | `/privacy/` | текст-заготовка |
+| Реквизиты | `/requisites/` | таблица-заготовка |
+| 404 | `404.html` | свёрстана |
+| Магазин | `/store/` | **этап 2**, пункт меню неактивен |
+
+## Структура
 
 ```
-index.html               главная страница
-css/style.css            все стили
-js/main.js               весь JavaScript
-assets/                  картинки, иконки, шрифты
-.github/                 шаблон pull request
-CONTRIBUTING.md          правила работы в команде
+index.html                     главная
+services/index.html            услуги и цены
+status/index.html              статус ремонта
+about/index.html               о компании
+warranty/index.html            гарантия
+contacts/index.html            контакты
+privacy/index.html             политика конфиденциальности
+requisites/index.html          реквизиты
+404.html                       страница 404
+css/style.css                  все стили (дизайн-токены в :root)
+js/main.js                     весь JavaScript
+assets/                        фавикон и картинки-заглушки
+AGENTS.md                      правила проекта: стек, стиль, чек-лист
+CONTRIBUTING.md                как работаем в git
 ```
 
-## Как запустить локально
+Каждая страница — отдельная папка со своим `index.html`: так URL совпадают с ТЗ
+и один-в-один переезжают в WordPress. Пути относительные, поэтому сайт работает
+и с диска, и на сервере.
 
-Вариант 1 — просто открыть `index.html` двойным кликом.
-
-Вариант 2 — через локальный сервер (нужен, если появятся `fetch`, ES-модули или картинки с относительными путями):
+## Как запустить
 
 ```bash
-npx serve .
-# или
+# вариант 1: открыть index.html двойным кликом
+# вариант 2: локальный сервер
 python -m http.server 8000
+# вариант 3: VS Code + расширение Live Server → «Go Live»
 ```
 
-Вариант 3 — VS Code + расширение **Live Server** → кнопка «Go Live».
+## Дизайн
 
-## Работа в команде
+Палитра и типографика заданы в `css/style.css` в блоке `:root`:
 
-`main` — стабильная ветка. Прямо в неё не пушим: каждая задача делается в своей ветке и попадает в `main` через pull request.
+- тёмно-синий `#0f2b46` — текст, шапка, подвал;
+- бирюзовый `#0b7c86` — акцент, кнопки, ссылки;
+- светлый фон `#f5f7fa`, карточки белые, скругление 14 px;
+- шрифт системный (Segoe UI / Roboto), заголовки 800;
+- mobile-first: 390 px, дальше 768 / 1024 / 1440 px.
 
-```bash
-git switch main
-git pull
-git switch -c feature/short-name   # или fix/, docs/, chore/
-# ... правки ...
-git add .
-git commit -m "feat: добавил шапку сайта"
-git push -u origin feature/short-name
-```
-
-Дальше на GitHub → **Compare & pull request** → ревью хотя бы от одного участника → **Squash and merge**.
-
-Префиксы коммитов: `feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `chore:`.
-
-Подробнее — в [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Первый пуш в GitHub
-
-1. Создать **пустой** репозиторий: [github.com/new](https://github.com/new), имя `smesi-sesi`, видимость Private, галочки README/.gitignore/license **не ставить**.
-2. Привязать и запушить:
-
-```bash
-git remote add origin https://github.com/ВАШ_ЛОГИН/smesi-sesi.git
-git push -u origin main
-```
-
-Пароль от GitHub по HTTPS не подойдёт — нужен Personal Access Token ([Settings → Developer settings → Tokens](https://github.com/settings/tokens), галочка `repo`) либо GitHub Desktop / SSH-ключ.
-
-## Доступ для команды
-
-- Репозиторий на личном аккаунте: **Settings → Collaborators → Add people**.
-- Репозиторий в организации (лучше для команды): **Teams** → команда → **Add repository**, роль Write.
-- Защита `main`: **Settings → Branches → Add branch protection rule** → *Require a pull request before merging* + *Require approvals: 1*.
-
-## Публикация сайта (бесплатно)
-
-**Settings → Pages → Source: Deploy from a branch → main / (root)**.
-Через минуту сайт доступен по адресу `https://ВАШ_ЛОГИН.github.io/smesi-sesi/`.
+Цвета не хардкодим — только через `var(--...)`. Подробности и запреты — в
+[AGENTS.md](AGENTS.md).
 
 ## Что дальше
 
-- [ ] Придумать название/логотип и описание проекта в `README.md`
-- [ ] Разложить задачи по Issues и назначить ответственных
-- [ ] Договориться о стиле кода: 2 пробела, имена классов в kebab-case
+1. Этап 1: серверная отправка формы на `jsproject430@gmail.com` через SMTP
+   (тема письма `ЗАЯВКА | +7 (912) 880-55-56`), номер заявки, обработка ошибок.
+2. Переезд вёрстки в тему WordPress (PHP 8.1+, MySQL 8), цены — из админки.
+3. Этап 2: магазин запчастей (`/store/`, карточка товара, корзина, оформление).
+4. Контент от заказчика: скан квитанции, тексты, фото офиса, реквизиты, Метрика.
+
+## Работа в команде
+
+`main` — стабильная ветка, прямые пуши запрещены. Ветка на задачу → pull request →
+ревью хотя бы одним участником → squash and merge.
+
+```bash
+git switch main && git pull
+git switch -c feature/short-name
+# ... правки ...
+git add .
+git commit -m "feat: свёрстал страницу услуг"
+git push -u origin feature/short-name
+```
+
+Подробнее — в [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Публикация
+
+**Settings → Pages → Deploy from a branch → main / (root)**.
+Сайт будет доступен по адресу `https://<логин>.github.io/smesi-sesi/`.
+
+Перед публикацией на реальном домене нужно заменить `https://dipol-perm.ru`
+в `sitemap.xml` и `robots.txt` (домен ещё не выбран: `dipol-perm.ru` или `dipol59.ru`).

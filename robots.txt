@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: домен уточняется у заказчика (dipol-perm.ru или dipol59.ru)
+Sitemap: https://dipol-perm.ru/sitemap.xml
