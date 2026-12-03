@@ -165,6 +165,15 @@
     status.setAttribute("role", type === "error" ? "alert" : "status");
   };
 
+  var clearStatus = function (form) {
+    var card = form.closest(".form-card") || form.parentElement;
+    var status = card ? card.querySelector(".form-status") : null;
+    if (!status) return;
+    status.className = "form-status";
+    status.innerHTML = "";
+    status.removeAttribute("role");
+  };
+
   var clearErrors = function (form) {
     form.querySelectorAll(".field.has-error").forEach(function (field) {
       field.classList.remove("has-error");
@@ -188,30 +197,53 @@
     });
   };
 
-  /* Одна попытка отправки. */
+  /* Параметр запроса с таймаутом: без него зависший релей держит кнопку
+     в состоянии «Отправляем…» бесконечно. */
+  var REQUEST_TIMEOUT = 10000;
+
+  /* Одна попытка отправки. Формат — JSON: только его документирует
+     formsubmit.co для ajax-эндпоинта. */
   var postRequest = function (endpoint, payload) {
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller
+      ? window.setTimeout(function () {
+          controller.abort();
+        }, REQUEST_TIMEOUT)
+      : null;
+
+    var done = function () {
+      if (timer) window.clearTimeout(timer);
+    };
+
     return fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json"
       },
-      body: JSON.stringify(payload)
-    }).then(function (response) {
-      if (!response.ok) {
-        throw new Error("HTTP " + response.status);
-      }
-      return response.json().catch(function () {
-        return {};
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (response) {
+        done();
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+        return response.json().catch(function () {
+          return {};
+        });
+      })
+      .catch(function (error) {
+        done();
+        throw error;
       });
-    });
   };
 
   /* По ТЗ — три попытки, потом сообщение об ошибке. */
   var postWithRetry = function (endpoint, payload, attemptsLeft) {
     return postRequest(endpoint, payload).catch(function (error) {
       if (attemptsLeft <= 1) throw error;
-      return sleep(900).then(function () {
+      return sleep(700).then(function () {
         return postWithRetry(endpoint, payload, attemptsLeft - 1);
       });
     });
@@ -242,6 +274,9 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       clearErrors(form);
+      /* Прошлый результат («заявка принята») убираем сразу: при повторной
+         отправке клиент должен видеть, что заявка снова уходит. */
+      clearStatus(form);
 
       var honey = form.querySelector('[name="_honey"]');
       if (honey && honey.value) {
@@ -349,7 +384,19 @@
         submit.textContent = "Отправляем…";
       }
 
+      showStatus(form, "info", "Отправляем заявку…");
+
+      /* Если релей отвечает долго, честно говорим об этом, а не молчим. */
+      var slowHint = window.setTimeout(function () {
+        showStatus(form, "info", "Отправляем заявку… сервер отвечает дольше обычного");
+      }, 5000);
+
+      var stopHint = function () {
+        window.clearTimeout(slowHint);
+      };
+
       var done = function () {
+        stopHint();
         showStatus(form, "ok", "<b>" + OK_MESSAGE + "</b>");
         form.reset();
         form.querySelectorAll("[data-counter]").forEach(function (field) {
@@ -360,6 +407,7 @@
       };
 
       var fail = function () {
+        stopHint();
         showStatus(
           form,
           "error",
