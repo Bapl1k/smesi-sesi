@@ -770,6 +770,28 @@ textarea {
   background: var(--accent);
 }
 
+/* ВРЕМЕННО: место под карту зоны обслуживания. Заменяется на интерактивную
+   карту, когда утвердим агломерацию. */
+.hero__slot {
+  margin-top: 26px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 14px 40px rgba(15, 43, 70, 0.1);
+}
+
+.hero__slot-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero__slot-caption {
+  padding: 10px 16px 12px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
 @media (min-width: 1024px) {
   .hero__inner {
     padding-block: 24px 72px;
@@ -814,9 +836,17 @@ textarea {
   gap: 6px;
 }
 
+/* Счётчик символов — в одной строке с подписью поля, чтобы не ломал
+   вертикальный ритм и не отрывался от ошибки валидации. */
+.field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .field__counter {
-  justify-self: end;
-  margin-top: -2px;
+  flex: none;
   color: var(--muted-2);
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
@@ -858,9 +888,16 @@ textarea {
   box-shadow: 0 0 0 3px rgba(11, 124, 134, 0.15);
 }
 
+/* Поле можно растянуть вручную, но не выше 240 px — иначе оно уезжает
+   за пределы формы и ломает разметку. */
 textarea.field__control {
   min-height: 88px;
+  max-height: 240px;
   resize: vertical;
+}
+
+.field__control--short {
+  max-width: 120px;
 }
 
 .checkbox {

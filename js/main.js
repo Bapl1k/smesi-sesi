@@ -217,21 +217,62 @@
     });
   };
 
+  /* --- Простая капча и защита от ботов ------------------------------------
+     Сложение двух чисел: отсекает автоматические отправки без сервиса
+     и без невидимых проверок. Скрытое поле-ловушка ловит простых ботов.
+     ---------------------------------------------------------------------- */
+
+  var NAME_RE = /^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z\- ]*$/;
+
+  var makeCaptcha = function (form) {
+    var a = 2 + Math.floor(Math.random() * 8);
+    var b = 2 + Math.floor(Math.random() * 8);
+    form.setAttribute("data-captcha-answer", String(a + b));
+
+    var question = form.querySelector("[data-captcha-question]");
+    if (question) question.textContent = a + " + " + b;
+
+    var input = form.querySelector('[name="captcha"]');
+    if (input) input.value = "";
+  };
+
   document.querySelectorAll("form[data-demo]").forEach(function (form) {
+    makeCaptcha(form);
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       clearErrors(form);
+
+      var honey = form.querySelector('[name="_honey"]');
+      if (honey && honey.value) {
+        /* Бот заполнил скрытое поле: показываем успех, но ничего не шлём. */
+        showStatus(form, "ok", "<b>" + OK_MESSAGE + "</b>");
+        form.reset();
+        makeCaptcha(form);
+        return;
+      }
 
       var name = form.querySelector('[name="name"]');
       var phone = form.querySelector('[name="phone"]');
       var defect = form.querySelector('[name="defect"]');
       var place = form.querySelector('[name="place"]');
+      var captcha = form.querySelector('[name="captcha"]');
       var consent = form.querySelector('[name="consent"]');
       var submit = form.querySelector('button[type="submit"]');
       var invalid = false;
 
-      if (name && (name.value.trim().length < 2 || name.value.length > LIMITS.name)) {
-        markError(name, "Укажите имя — не больше " + LIMITS.name + " символов");
+      var nameValue = name ? name.value.trim() : "";
+      if (name && !nameValue) {
+        markError(name, "Заполните поле");
+        invalid = true;
+      } else if (name && nameValue.length < 2) {
+        markError(name, "Имя должно быть не короче 2 букв");
+        invalid = true;
+      } else if (name && /\d/.test(nameValue)) {
+        markError(name, "Имя не может содержать цифры");
+        invalid = true;
+      } else if (name && !NAME_RE.test(nameValue)) {
+        markError(name, "Имя не может содержать спецсимволы");
         invalid = true;
       }
 
@@ -240,14 +281,33 @@
         invalid = true;
       }
 
-      if (defect && defect.value.trim().length < 5) {
-        markError(defect, "Опишите неисправность хотя бы в двух словах");
+      var defectValue = defect ? defect.value.trim() : "";
+      if (defect && !defectValue) {
+        markError(defect, "Заполните поле");
+        invalid = true;
+      } else if (defect && defectValue.length < 5) {
+        markError(defect, "Слишком коротко — опишите неисправность подробнее");
         invalid = true;
       }
 
-      if (place && place.value.trim().length < 3) {
-        markError(place, "Укажите город и адрес");
+      var placeValue = place ? place.value.trim() : "";
+      if (place && !placeValue) {
+        markError(place, "Заполните поле");
         invalid = true;
+      } else if (place && placeValue.length < 3) {
+        markError(place, "Укажите улицу и дом");
+        invalid = true;
+      }
+
+      if (captcha) {
+        var answer = parseInt(form.getAttribute("data-captcha-answer"), 10);
+        if (!captcha.value.trim()) {
+          markError(captcha, "Введите ответ");
+          invalid = true;
+        } else if (parseInt(captcha.value, 10) !== answer) {
+          markError(captcha, "Неверный ответ, посчитайте ещё раз");
+          invalid = true;
+        }
       }
 
       if (consent && !consent.checked) {
@@ -295,6 +355,7 @@
         form.querySelectorAll("[data-counter]").forEach(function (field) {
           field.dispatchEvent(new Event("input"));
         });
+        makeCaptcha(form);
         restore();
       };
 

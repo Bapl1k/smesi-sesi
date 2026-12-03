@@ -108,6 +108,12 @@
             <span>Пн–Пт с 10:00 до 19:00</span>
           </div>
           <p class="hero__note">Перезвоним в течение 15 минут и согласуем время визита</p>
+
+          <!-- ВРЕМЕННО: картинка-заглушка на месте будущей карты агломерации -->
+          <div class="hero__slot">
+            <img class="hero__slot-img" src="assets/zone-placeholder.png" alt="Зона выезда мастера — карта появится позже" width="408" height="236">
+            <p class="hero__slot-caption">Зона выезда мастера — карта появится позже</p>
+          </div>
         </div>
 
         
@@ -116,6 +122,8 @@
           <p class="form-card__sub">Перезвоним в течение 15 минут</p>
 
           <form class="form" data-demo data-endpoint="https://formsubmit.co/ajax/jsproject430@gmail.com" novalidate>
+            <input class="visually-hidden" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
             <div class="field">
               <label class="field__label" for="f-name">Как к вам обращаться</label>
               <input class="field__control" id="f-name" name="name" type="text" placeholder="Имя" maxlength="50" autocomplete="name" required>
@@ -129,16 +137,26 @@
             </div>
 
             <div class="field">
-              <label class="field__label" for="f-defect">Описание дефекта</label>
+              <div class="field__head">
+                <label class="field__label" for="f-defect">Описание дефекта</label>
+                <span class="field__counter">0 / 1000</span>
+              </div>
               <textarea class="field__control" id="f-defect" name="defect" rows="3" maxlength="1000" data-counter="1000" placeholder="Что случилось с техникой?" required></textarea>
-              <span class="field__counter">0 / 1000</span>
               <span class="field__error"></span>
             </div>
 
             <div class="field">
-              <label class="field__label" for="f-place">Ваше местоположение</label>
+              <div class="field__head">
+                <label class="field__label" for="f-place">Ваше местоположение</label>
+                <span class="field__counter">0 / 200</span>
+              </div>
               <input class="field__control" id="f-place" name="place" type="text" maxlength="200" data-counter="200" placeholder="Город, улица, дом" autocomplete="street-address" required>
-              <span class="field__counter">0 / 200</span>
+              <span class="field__error"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="f-captcha">Проверка, что вы не робот: <b data-captcha-question>4 + 3</b></label>
+              <input class="field__control field__control--short" id="f-captcha" name="captcha" type="text" inputmode="numeric" maxlength="3" placeholder="Ответ" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
 
@@ -307,7 +325,6 @@
           <li><a href="warranty/index.html">Гарантия</a></li>
           <li><a href="privacy/index.html">Политика конфиденциальности</a></li>
           <li><a href="consent/index.html">Согласие на обработку ПД</a></li>
-          <li><a href="requisites/index.html">Реквизиты</a></li>
         </ul>
       </div>
 
