@@ -52,7 +52,9 @@ body {
   line-height: 1.6;
   color: var(--navy);
   background: var(--bg);
-  overflow-x: hidden;
+  /* clip, а не hidden: hidden превращает body в скролл-контейнер
+     и ломает position: sticky у шапки. */
+  overflow-x: clip;
 }
 
 h1,
@@ -304,17 +306,23 @@ textarea {
 
 /* --- Шапка ---------------------------------------------------------------- */
 
-.header {
+/* Верхняя полоса и шапка прилипают вместе: при прокрутке видны и адрес
+   с телефоном, и меню. */
+.site-top {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: #fff;
-  border-bottom: 1px solid var(--line-soft);
   transition: box-shadow 0.2s ease;
 }
 
-.header.is-stuck {
-  box-shadow: 0 6px 20px rgba(15, 43, 70, 0.08);
+.site-top.is-stuck {
+  box-shadow: 0 6px 20px rgba(15, 43, 70, 0.12);
+}
+
+.header {
+  position: relative;
+  background: #fff;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .header__inner {

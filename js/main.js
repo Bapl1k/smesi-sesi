@@ -31,8 +31,10 @@
 
   var header = document.querySelector(".header");
   if (header) {
+    /* Прилипает вся верхняя плашка целиком — и синяя полоса, и шапка. */
+    var stickyBar = document.querySelector(".site-top") || header;
     var toggleHeaderShadow = function () {
-      header.classList.toggle("is-stuck", window.scrollY > 4);
+      stickyBar.classList.toggle("is-stuck", window.scrollY > 4);
     };
     toggleHeaderShadow();
     window.addEventListener("scroll", toggleHeaderShadow, { passive: true });
