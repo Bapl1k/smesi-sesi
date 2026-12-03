@@ -1,11 +1,31 @@
 /* ==========================================================================
    Сервисный центр «Диполь» — вся клиентская логика.
-   Заглушки: формы НЕ отправляют письма, а показывают демо-ответ.
-   Реальная отправка на почту появится на этапе WordPress.
+
+   Форма отправляет заявку на почту через formsubmit.co: на статическом
+   хостинге нет серверной части, поэтому используется готовый relay.
+   Адрес получателя и формат письма — из ТЗ:
+     тема:  ЗАЯВКА | <телефон клиента>
+     тело:  1. Имя  2. Телефон  3. Описание дефекта  4. Местоположение
+
+   ВАЖНО: ящик получателя должен один раз подтвердить активацию — письмо
+   приходит на первую же отправленную заявку. До подтверждения форма
+   показывает успех, но письма не доставляются.
    ========================================================================== */
 
 (function () {
   "use strict";
+
+  /* Лимиты полей из правок заказчика. */
+  var LIMITS = {
+    name: 50,
+    defect: 1000,
+    place: 200
+  };
+
+  var FAIL_MESSAGE = "Не удалось отправить, позвоните по телефону";
+  var OK_MESSAGE = "Ваша заявка принята. Оператор скоро с вами свяжется";
+  var PHONE_TEXT = "+7 (912) 880-55-56";
+  var PHONE_HREF = "tel:+79128805556";
 
   /* --- Тень у прилипшей шапки -------------------------------------------- */
 
@@ -109,12 +129,27 @@
     });
   });
 
-  /* --- Демо-отправка форм -------------------------------------------------
-     В заглушке письмо не уходит: показываем номер заявки и сообщение из ТЗ.
+  /* --- Ограничение длины и счётчик символов -------------------------------
+     maxlength обрезает ввод, но вставка из буфера и автозаполнение его
+     обходят, поэтому длину добиваем вручную.
      ---------------------------------------------------------------------- */
 
-  var REQUEST_PREFIX = "Д-26-";
-  var requestCounter = 1;
+  document.querySelectorAll("[data-counter]").forEach(function (field) {
+    var max = parseInt(field.getAttribute("data-counter"), 10);
+    var counter = field.parentElement.querySelector(".field__counter");
+
+    var render = function () {
+      field.value = field.value.slice(0, max);
+      if (!counter) return;
+      counter.textContent = field.value.length + " / " + max;
+      counter.classList.toggle("is-near", field.value.length / max > 0.9);
+    };
+
+    field.addEventListener("input", render);
+    render();
+  });
+
+  /* --- Отправка формы ----------------------------------------------------- */
 
   var isValidPhone = function (value) {
     return digitsOnly(value).length === 11;
@@ -147,6 +182,41 @@
     if (error) error.textContent = message;
   };
 
+  var sleep = function (ms) {
+    return new Promise(function (resolve) {
+      window.setTimeout(resolve, ms);
+    });
+  };
+
+  /* Одна попытка отправки. */
+  var postRequest = function (endpoint, payload) {
+    return fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(payload)
+    }).then(function (response) {
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+      return response.json().catch(function () {
+        return {};
+      });
+    });
+  };
+
+  /* По ТЗ — три попытки, потом сообщение об ошибке. */
+  var postWithRetry = function (endpoint, payload, attemptsLeft) {
+    return postRequest(endpoint, payload).catch(function (error) {
+      if (attemptsLeft <= 1) throw error;
+      return sleep(900).then(function () {
+        return postWithRetry(endpoint, payload, attemptsLeft - 1);
+      });
+    });
+  };
+
   document.querySelectorAll("form[data-demo]").forEach(function (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -157,10 +227,11 @@
       var defect = form.querySelector('[name="defect"]');
       var place = form.querySelector('[name="place"]');
       var consent = form.querySelector('[name="consent"]');
+      var submit = form.querySelector('button[type="submit"]');
       var invalid = false;
 
-      if (name && name.value.trim().length < 2) {
-        markError(name, "Укажите, как к вам обращаться");
+      if (name && (name.value.trim().length < 2 || name.value.length > LIMITS.name)) {
+        markError(name, "Укажите имя — не больше " + LIMITS.name + " символов");
         invalid = true;
       }
 
@@ -194,19 +265,55 @@
         return;
       }
 
-      var number = REQUEST_PREFIX + String(requestCounter).padStart(4, "0");
-      requestCounter += 1;
+      var endpoint = form.getAttribute("data-endpoint") || "";
+      var phoneValue = phone ? phone.value : "";
 
-      showStatus(
-        form,
-        "ok",
-        "<b>Заявка № " +
-          number +
-          " принята</b>Перезвоним в течение 15 минут. Это демо-режим: письмо пока не отправляется."
-      );
+      var payload = {
+        "1. Имя": name ? name.value.trim() : "",
+        "2. Телефон": phoneValue,
+        "3. Описание дефекта": defect ? defect.value.trim() : "",
+        "4. Местоположение": place ? place.value.trim() : "",
+        _subject: "ЗАЯВКА | " + phoneValue,
+        _template: "box",
+        _captcha: "false"
+      };
 
-      form.reset();
-      form.dispatchEvent(new CustomEvent("demo:submitted", { bubbles: true, detail: { number: number } }));
+      var restore = function () {
+        if (!submit) return;
+        submit.disabled = false;
+        submit.textContent = "Отправить заявку";
+      };
+
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "Отправляем…";
+      }
+
+      var done = function () {
+        showStatus(form, "ok", "<b>" + OK_MESSAGE + "</b>");
+        form.reset();
+        form.querySelectorAll("[data-counter]").forEach(function (field) {
+          field.dispatchEvent(new Event("input"));
+        });
+        restore();
+      };
+
+      var fail = function () {
+        showStatus(
+          form,
+          "error",
+          "<b>" + FAIL_MESSAGE + "</b>Позвоните: <a href='" + PHONE_HREF + "'>" + PHONE_TEXT + "</a>"
+        );
+        restore();
+      };
+
+      if (!endpoint) {
+        /* Без адреса отправки не притворяемся, что письмо ушло. */
+        fail();
+        return;
+      }
+
+      postWithRetry(endpoint, payload, 3).then(done).catch(fail);
     });
   });
 

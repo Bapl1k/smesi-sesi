@@ -327,23 +327,23 @@ textarea {
 .logo {
   display: inline-flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 6px;
   color: var(--navy);
   flex: none;
 }
 
 .logo__name {
-  font-size: 1.6rem;
+  font-size: 1.72rem;
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.02em;
+  line-height: 1.02;
+  letter-spacing: 0.04em;
 }
 
 .logo__tag {
-  font-size: 0.53rem;
+  font-size: 0.52rem;
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.16em;
+  line-height: 1.2;
+  letter-spacing: 0.26em;
   color: var(--muted-2);
   text-transform: uppercase;
 }
@@ -572,13 +572,84 @@ textarea {
   font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  opacity: 0.72;
+  opacity: 0.78;
   white-space: nowrap;
 }
 
 .marquee__item--wide {
   letter-spacing: 0.12em;
   font-size: 1.2rem;
+}
+
+/* Начертания ближе к оригинальным логотипам: у бренда свой цвет и трекинг.
+   Когда заказчик пришлёт векторные логотипы, блок .marquee__item меняется
+   на <img src="../assets/brands/<slug>.svg" alt="<Бренд>"> — стили готовы. */
+.marquee__item--sony {
+  color: #111111;
+  letter-spacing: 0.2em;
+}
+
+.marquee__item--bosch {
+  color: #e2001a;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.marquee__item--siemens {
+  color: #009999;
+  letter-spacing: 0.14em;
+}
+
+.marquee__item--beko {
+  color: #e30613;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.marquee__item--lg {
+  color: #a50034;
+}
+
+.marquee__item--liebherr {
+  color: #17283c;
+  letter-spacing: 0.03em;
+}
+
+.marquee__item--haier {
+  color: #0066b3;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.marquee__item--candy {
+  color: #222222;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+}
+
+.marquee__item--samsung {
+  color: #1428a0;
+  letter-spacing: 0;
+}
+
+.marquee__item--indesit {
+  color: #0d5aa7;
+  letter-spacing: 0.04em;
+}
+
+.marquee__item--electrolux {
+  color: #041e42;
+  letter-spacing: 0.02em;
+}
+
+.marquee__item--whirlpool {
+  color: #1d4d8c;
+  letter-spacing: 0.04em;
+}
+
+.marquee__item--gorenje {
+  color: #e30613;
+  letter-spacing: 0.04em;
 }
 
 @media (min-width: 768px) {
@@ -741,6 +812,18 @@ textarea {
 .field {
   display: grid;
   gap: 6px;
+}
+
+.field__counter {
+  justify-self: end;
+  margin-top: -2px;
+  color: var(--muted-2);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.field__counter.is-near {
+  color: #c0392b;
 }
 
 .field__label {
@@ -1117,50 +1200,21 @@ a.contacts-list__value:hover {
   position: relative;
   min-height: 260px;
   border-radius: var(--radius);
+  /* Светлая подложка видна, пока грузится карта и если она недоступна. */
   background:
     linear-gradient(#e9eef5 2px, transparent 2px) 0 0 / 100% 56px,
     linear-gradient(90deg, #e9eef5 2px, transparent 2px) 0 0 / 74px 100%,
-    linear-gradient(#dfe6ef 6px, transparent 6px) 0 0 / 100% 168px,
-    linear-gradient(90deg, #dfe6ef 6px, transparent 6px) 180px 0 / 210px 100%,
     #f2f5f9;
   border: 1px solid var(--line);
   overflow: hidden;
 }
 
-.map::after {
-  content: "";
+.map__frame {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 10px rgba(11, 124, 134, 0.16), 0 8px 20px rgba(11, 124, 134, 0.35);
-}
-
-.map__pin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  width: 17px;
-  height: 22px;
-  transform: translate(-50%, -50%);
-  color: #fff;
-}
-
-.map__tag {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-  color: var(--muted);
-  font-size: 0.72rem;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 @media (min-width: 1024px) {
