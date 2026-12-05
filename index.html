@@ -15,6 +15,7 @@
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -111,11 +112,21 @@
           </div>
           <p class="hero__note">Перезвоним в течение 15 минут и согласуем время визита</p>
 
-          <!-- ВРЕМЕННО: картинка-заглушка на месте будущей карты агломерации -->
-          <div class="hero__slot">
-            <img class="hero__slot-img" src="assets/zone-placeholder.png" alt="Зона выезда мастера — карта появится позже" width="408" height="236">
-            <p class="hero__slot-caption">Зона выезда мастера — карта появится позже</p>
-          </div>
+          <section class="zone" aria-label="Зона обслуживания">
+            <div class="zone__head">
+              <p class="zone__title">Зона выезда мастера</p>
+              <p class="zone__hint">Выберите город</p>
+            </div>
+
+            <div class="zone__chips" role="group" aria-label="Города зоны обслуживания" id="zone-chips"></div>
+
+            <div class="zone__map" id="zone-map"></div>
+
+            <noscript>
+              <p class="zone__hint">Для карты нужен JavaScript. Зона выезда: Пермь, Краснокамск, Нытва,
+              Добрянка, Чусовой, Лысьва, Кунгур, Соликамск.</p>
+            </noscript>
+          </section>
         </div>
 
         
@@ -347,6 +358,7 @@
     </div>
   </div>
 </footer>
+  <script src="assets/vendor/leaflet.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

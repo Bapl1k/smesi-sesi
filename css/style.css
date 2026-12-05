@@ -778,26 +778,99 @@ textarea {
   background: var(--accent);
 }
 
-/* ВРЕМЕННО: место под карту зоны обслуживания. Заменяется на интерактивную
-   карту, когда утвердим агломерацию. */
-.hero__slot {
+/* Карта зоны обслуживания в первом экране */
+.zone {
   margin-top: 26px;
+  padding: 14px 14px 12px;
   border-radius: var(--radius);
-  overflow: hidden;
   background: #fff;
   box-shadow: 0 14px 40px rgba(15, 43, 70, 0.1);
 }
 
-.hero__slot-img {
-  display: block;
-  width: 100%;
-  height: auto;
+.zone__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
-.hero__slot-caption {
-  padding: 10px 16px 12px;
-  color: var(--muted);
-  font-size: 0.78rem;
+.zone__title {
+  color: var(--navy);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.zone__hint {
+  color: var(--muted-2);
+  font-size: 0.72rem;
+}
+
+.zone__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 2px;
+}
+
+.zone__chip {
+  flex: none;
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid #dce3eb;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.zone__chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.zone__chip.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.zone__map {
+  position: relative;
+  z-index: 0;
+  /* isolate не даёт внутренним слоям Leaflet (z-index 400–700) вылезти
+     поверх прилипшей шапки. */
+  isolation: isolate;
+  height: 340px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #eef2f7;
+}
+
+.zone__map.leaflet-container {
+  font-family: var(--font);
+  font-size: 0.75rem;
+}
+
+.zone__label {
+  padding: 1px 5px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: none;
+  color: var(--navy);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.zone__label::before {
+  display: none;
 }
 
 @media (min-width: 1024px) {

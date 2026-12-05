@@ -430,6 +430,121 @@
     });
   });
 
+  /* --- Карта зоны обслуживания -------------------------------------------
+     Города нарисованы кругами — это схема вместо точных границ районов.
+     Пунктирный контур вокруг — вся зона выезда (агломерация).
+     Клик по чипу или по городу — перелёт и подсветка.
+     ---------------------------------------------------------------------- */
+
+  var ZONE_CITIES = [
+    { name: "Пермь", lat: 58.0105, lon: 56.2502, radius: 14000, color: "#0b7c86", dir: "right" },
+    { name: "Краснокамск", lat: 58.0796, lon: 55.7551, radius: 8500, color: "#e4572e", dir: "left" },
+    { name: "Нытва", lat: 57.9356, lon: 55.3372, radius: 8000, color: "#8e44ad", dir: "left" },
+    { name: "Добрянка", lat: 58.4644, lon: 56.4126, radius: 8500, color: "#f2a541", dir: "right" },
+    { name: "Чусовой", lat: 58.2833, lon: 57.8167, radius: 10500, color: "#2e86ab", dir: "right" },
+    { name: "Лысьва", lat: 58.1003, lon: 57.8044, radius: 9500, color: "#c0392b", dir: "right" },
+    { name: "Кунгур", lat: 57.4287, lon: 56.9443, radius: 10500, color: "#4c956c", dir: "right" },
+    { name: "Соликамск", lat: 59.6667, lon: 56.7667, radius: 10500, color: "#7d3c98", dir: "right" }
+  ];
+
+  /* Внешний контур зоны выезда: [широта, долгота]. */
+  var ZONE_AREA = [
+    [59.72, 56.60], [59.60, 57.15], [59.18, 57.45], [58.78, 57.60],
+    [58.58, 57.35], [58.48, 58.10], [58.08, 58.20], [57.78, 57.95],
+    [57.58, 57.50], [57.26, 57.25], [57.22, 56.85], [57.32, 56.45],
+    [57.60, 56.05], [57.82, 55.70], [57.86, 55.15], [58.16, 55.10],
+    [58.46, 55.45], [58.80, 55.85], [59.14, 56.05], [59.72, 56.60]
+  ];
+
+  var zoneMapEl = document.getElementById("zone-map");
+  if (zoneMapEl && window.L) {
+    var zoneMap = L.map(zoneMapEl, { scrollWheelZoom: false, zoomControl: true });
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 13,
+      attribution: "© OpenStreetMap"
+    }).addTo(zoneMap);
+
+    var zoneArea = L.polygon(ZONE_AREA, {
+      color: "#0b7c86",
+      weight: 2,
+      dashArray: "7 6",
+      fillColor: "#0b7c86",
+      fillOpacity: 0.05
+    }).addTo(zoneMap);
+
+    var chipsBox = document.getElementById("zone-chips");
+    var shapes = [];
+
+    var setActiveCity = function (index, withLabel) {
+      shapes.forEach(function (shape, i) {
+        var active = i === index;
+        shape.setStyle({ weight: active ? 4 : 2, fillOpacity: active ? 0.45 : 0.18 });
+        if (active) {
+          shape.bringToFront();
+          if (withLabel !== false) shape.openTooltip();
+        } else {
+          shape.closeTooltip();
+        }
+      });
+
+      if (!chipsBox) return;
+      chipsBox.querySelectorAll(".zone__chip").forEach(function (chip, i) {
+        chip.classList.toggle("is-active", i === index);
+      });
+    };
+
+    var focusCity = function (index) {
+      var city = ZONE_CITIES[index];
+      setActiveCity(index, true);
+      zoneMap.flyTo([city.lat, city.lon], 10, { duration: 0.8 });
+    };
+
+    ZONE_CITIES.forEach(function (city, i) {
+      var circle = L.circle([city.lat, city.lon], {
+        radius: city.radius,
+        color: city.color,
+        weight: 2.5,
+        fillColor: city.color,
+        fillOpacity: 0.25
+      }).addTo(zoneMap);
+
+      circle.bindTooltip(city.name, {
+        direction: city.dir,
+        offset: [8, 0],
+        className: "zone__label"
+      });
+
+      circle.on("mouseover", function () {
+        setActiveCity(i, false);
+      });
+
+      circle.on("click", function () {
+        focusCity(i);
+      });
+
+      shapes.push(circle);
+
+      if (chipsBox) {
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "zone__chip";
+        chip.textContent = city.name;
+        chip.addEventListener("click", function () {
+          focusCity(i);
+        });
+        chipsBox.appendChild(chip);
+      }
+    });
+
+    zoneMap.fitBounds(zoneArea.getBounds(), { padding: [18, 18] });
+    setActiveCity(0, true);
+
+    window.addEventListener("resize", function () {
+      zoneMap.invalidateSize();
+    });
+  }
+
   /* --- Год в подвале ------------------------------------------------------ */
 
   document.querySelectorAll("[data-year]").forEach(function (node) {
