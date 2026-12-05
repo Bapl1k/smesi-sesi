@@ -808,23 +808,26 @@ textarea {
 
 .zone__chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 6px;
   margin-bottom: 12px;
-  padding-bottom: 2px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .zone__chip {
   flex: none;
   min-height: 34px;
-  padding: 6px 14px;
+  padding: 5px 11px;
   border: 1px solid #dce3eb;
   border-radius: 999px;
   background: #fff;
   color: var(--navy);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }

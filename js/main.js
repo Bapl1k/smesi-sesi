@@ -449,7 +449,6 @@
 
     var chipsBox = document.getElementById("zone-chips");
     var layers = [];
-    var allBounds = L.latLngBounds([]);
 
     var setActiveCity = function (index, withLabel) {
       layers.forEach(function (layer, i) {
@@ -502,7 +501,6 @@
       });
 
       layers.push(layer);
-      allBounds.extend(layer.getBounds());
 
       if (chipsBox) {
         var chip = document.createElement("button");
@@ -516,7 +514,9 @@
       }
     });
 
-    zoneMap.fitBounds(allBounds, { padding: [18, 18] });
+    /* Стартуем на Перми: первый город в списке. Остальные города
+       остаются на карте — до них можно доехать чипом или мышкой. */
+    zoneMap.fitBounds(layers[0].getBounds(), { padding: [22, 22], maxZoom: 12 });
     setActiveCity(0, true);
 
     window.addEventListener("resize", function () {
