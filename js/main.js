@@ -594,6 +594,14 @@
     window.addEventListener("resize", function () {
       zoneMap.invalidateSize();
     });
+
+    /* Карта тянется вместе с колонкой, когда форма растёт от ошибок —
+       Leaflet нужно сообщать новый размер, иначе остаются серые поля. */
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(function () {
+        zoneMap.invalidateSize();
+      }).observe(zoneMapEl);
+    }
   }
 
   /* --- Год в подвале ------------------------------------------------------ */

@@ -906,7 +906,27 @@ textarea {
   .hero__grid {
     grid-template-columns: minmax(0, 1fr) 400px;
     gap: 56px;
-    align-items: start;
+    align-items: stretch;
+  }
+
+  /* Левая колонка тянется по высоте формы: если форма выросла
+     от ошибок или растянутого поля, карта добирает высоту и низ
+     обеих карточек совпадает. */
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__content .zone {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__content .zone__map {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 340px;
   }
 }
 
