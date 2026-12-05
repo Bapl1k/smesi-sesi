@@ -857,6 +857,14 @@ textarea {
   font-size: 0.75rem;
 }
 
+/* Leaflet ставит фокус на контейнер при клике по карте — из-за этого
+   вокруг неё появлялась чёрная рамка. Кнопки и чипы фокус сохраняют. */
+.zone__map:focus,
+.zone__map:focus-visible,
+.zone__map.leaflet-container:focus {
+  outline: none;
+}
+
 .zone__label {
   padding: 1px 5px;
   border: 0;
