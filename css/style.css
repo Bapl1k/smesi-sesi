@@ -858,11 +858,18 @@ textarea {
 }
 
 /* Leaflet ставит фокус на контейнер при клике по карте — из-за этого
-   вокруг неё появлялась чёрная рамка. Кнопки и чипы фокус сохраняют. */
+   вокруг неё появлялась рамка. Гасим её на карте и всём, что внутри
+   (у кнопок-чипов и полей формы фокус остаётся). */
+.zone__map,
 .zone__map:focus,
 .zone__map:focus-visible,
-.zone__map.leaflet-container:focus {
+.zone__map *:focus,
+.zone__map *:focus-visible {
   outline: none;
+}
+
+.zone__map {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .zone__label {
