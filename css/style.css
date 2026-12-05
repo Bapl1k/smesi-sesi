@@ -1006,6 +1006,58 @@ textarea.field__control {
   max-width: 120px;
 }
 
+/* Капча: картинка с кодом и поле ввода в одну строку */
+.captcha {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.captcha__box {
+  position: relative;
+  flex: none;
+  display: block;
+  line-height: 0;
+}
+
+.captcha__image {
+  display: block;
+  width: 150px;
+  height: 52px;
+  border: 1px solid #d9e1ea;
+  border-radius: var(--radius-sm);
+  background: #f4f8fc;
+}
+
+.captcha__refresh {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #d9e1ea;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 43, 70, 0.12);
+}
+
+.captcha__refresh:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.captcha__input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
 .checkbox {
   display: flex;
   gap: 10px;

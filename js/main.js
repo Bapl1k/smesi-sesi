@@ -199,9 +199,7 @@
     });
   };
 
-  /* Параметр запроса с таймаутом: без него зависший релей держит кнопку
-     в состоянии «Отправляем…» бесконечно. */
-  /* Таймаут одной попытки. Три попытки с паузами дают около трёх минут
+  /* Таймаут одной попытки: три попытки с паузами дают около трёх минут
      ожидания — столько заказчик готов ждать ответа релея. */
   var REQUEST_TIMEOUT = 60000;
 
@@ -253,27 +251,87 @@
     });
   };
 
-  /* --- Простая капча и защита от ботов ------------------------------------
-     Сложение двух чисел: отсекает автоматические отправки без сервиса
-     и без невидимых проверок. Скрытое поле-ловушка ловит простых ботов.
+  /* --- Капча с картинкой и защита от ботов -------------------------------
+     Код рисуется на canvas: искажённые буквы, наклон, шум и линии.
+     Никаких внешних сервисов и ключей — работает и без интернета.
+     Скрытое поле-ловушка дополнительно ловит простых ботов.
      ---------------------------------------------------------------------- */
 
   var NAME_RE = /^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z\- ]*$/;
 
-  var makeCaptcha = function (form) {
-    var a = 2 + Math.floor(Math.random() * 8);
-    var b = 2 + Math.floor(Math.random() * 8);
-    form.setAttribute("data-captcha-answer", String(a + b));
+  var CAPTCHA_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  var CAPTCHA_LENGTH = 5;
 
-    var question = form.querySelector("[data-captcha-question]");
-    if (question) question.textContent = a + " + " + b;
+  var drawCaptcha = function (form) {
+    var canvas = form.querySelector(".captcha__image");
+    if (!canvas || !canvas.getContext) {
+      form.setAttribute("data-captcha-answer", "");
+      return;
+    }
+
+    var ctx = canvas.getContext("2d");
+    var w = canvas.width;
+    var h = canvas.height;
+    var code = "";
+    var i;
+
+    for (i = 0; i < CAPTCHA_LENGTH; i += 1) {
+      code += CAPTCHA_CHARS.charAt(Math.floor(Math.random() * CAPTCHA_CHARS.length));
+    }
+
+    form.setAttribute("data-captcha-answer", code);
+
+    /* Фон */
+    var bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, "#f4f8fc");
+    bg.addColorStop(1, "#e2edf6");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    /* Шумовые линии */
+    for (i = 0; i < 7; i += 1) {
+      ctx.strokeStyle = "rgba(15, 43, 70, " + (0.06 + Math.random() * 0.12).toFixed(2) + ")";
+      ctx.lineWidth = 1 + Math.random();
+      ctx.beginPath();
+      ctx.moveTo(Math.random() * w, Math.random() * h);
+      ctx.lineTo(Math.random() * w, Math.random() * h);
+      ctx.stroke();
+    }
+
+    /* Буквы: своя позиция, наклон и цвет у каждой */
+    var colors = ["#0f2b46", "#0b7c86", "#1d4d8c", "#7d3c98", "#c0392b"];
+    for (i = 0; i < code.length; i += 1) {
+      ctx.save();
+      ctx.translate(16 + i * 25, h / 2 + 9 + (Math.random() * 6 - 3));
+      ctx.rotate((Math.random() - 0.5) * 0.55);
+      ctx.font = "bold " + Math.round(24 + Math.random() * 6) + "px 'Segoe UI', Arial, sans-serif";
+      ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+      ctx.textAlign = "center";
+      ctx.fillText(code.charAt(i), 0, 0);
+      ctx.restore();
+    }
+
+    /* Точки поверх */
+    for (i = 0; i < 45; i += 1) {
+      ctx.fillStyle = "rgba(15, 43, 70, " + (0.08 + Math.random() * 0.2).toFixed(2) + ")";
+      ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+    }
 
     var input = form.querySelector('[name="captcha"]');
     if (input) input.value = "";
   };
 
   document.querySelectorAll("form[data-demo]").forEach(function (form) {
-    makeCaptcha(form);
+    drawCaptcha(form);
+
+    var refresh = form.querySelector(".captcha__refresh");
+    if (refresh) {
+      refresh.addEventListener("click", function () {
+        drawCaptcha(form);
+        var field = form.querySelector('[name="captcha"]');
+        if (field) field.focus();
+      });
+    }
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -287,7 +345,7 @@
         /* Бот заполнил скрытое поле: показываем успех, но ничего не шлём. */
         showStatus(form, "ok", "<b>" + OK_MESSAGE + "</b>");
         form.reset();
-        makeCaptcha(form);
+        drawCaptcha(form);
         return;
       }
 
@@ -339,12 +397,14 @@
       }
 
       if (captcha) {
-        var answer = parseInt(form.getAttribute("data-captcha-answer"), 10);
-        if (!captcha.value.trim()) {
-          markError(captcha, "Введите ответ");
+        var typedCode = captcha.value.replace(/\s+/g, "").toUpperCase();
+        var rightCode = (form.getAttribute("data-captcha-answer") || "").toUpperCase();
+        if (!typedCode) {
+          markError(captcha, "Введите код с картинки");
           invalid = true;
-        } else if (parseInt(captcha.value, 10) !== answer) {
-          markError(captcha, "Неверный ответ, посчитайте ещё раз");
+        } else if (typedCode !== rightCode) {
+          markError(captcha, "Неверный код — обновите картинку и попробуйте ещё раз");
+          drawCaptcha(form);
           invalid = true;
         }
       }
@@ -406,7 +466,7 @@
         form.querySelectorAll("[data-counter]").forEach(function (field) {
           field.dispatchEvent(new Event("input"));
         });
-        makeCaptcha(form);
+        drawCaptcha(form);
         restore();
       };
 

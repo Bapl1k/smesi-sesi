@@ -167,8 +167,14 @@
             </div>
 
             <div class="field">
-              <label class="field__label" for="f-captcha">Проверка, что вы не робот: <b data-captcha-question>4 + 3</b></label>
-              <input class="field__control field__control--short" id="f-captcha" name="captcha" type="text" inputmode="numeric" maxlength="3" placeholder="Ответ" autocomplete="off" required>
+              <label class="field__label" for="f-captcha">Проверка, что вы не робот</label>
+              <div class="captcha">
+                <span class="captcha__box">
+                  <canvas class="captcha__image" width="150" height="52" role="img" aria-label="Код с картинки"></canvas>
+                  <button class="captcha__refresh" type="button" aria-label="Показать другой код" title="Другой код">↻</button>
+                </span>
+                <input class="field__control captcha__input" id="f-captcha" name="captcha" type="text" maxlength="5" placeholder="Код с картинки" autocomplete="off" spellcheck="false" required>
+              </div>
               <span class="field__error"></span>
             </div>
 
