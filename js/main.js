@@ -5,7 +5,7 @@
    хостинге нет серверной части, поэтому используется готовый relay.
    Адрес получателя и формат письма — из ТЗ:
      тема:  ЗАЯВКА | <телефон клиента>
-     тело:  1. Имя  2. Телефон  3. Описание дефекта  4. Местоположение
+     тело:  1. Имя  2. Телефон  3. Описание дефекта  4. Адрес
 
    ВАЖНО: ящик получателя должен один раз подтвердить активацию — письмо
    приходит на первую же отправленную заявку. До подтверждения форма
@@ -360,7 +360,7 @@
 
       var nameValue = name ? name.value.trim() : "";
       if (name && !nameValue) {
-        markError(name, "Заполните поле");
+        markError(name, "Заполните имя");
         invalid = true;
       } else if (name && nameValue.length < 2) {
         markError(name, "Имя должно быть не короче 2 букв");
@@ -380,7 +380,7 @@
 
       var defectValue = defect ? defect.value.trim() : "";
       if (defect && !defectValue) {
-        markError(defect, "Заполните поле");
+        markError(defect, "Заполните описание дефекта");
         invalid = true;
       } else if (defect && defectValue.length < 5) {
         markError(defect, "Слишком коротко — опишите неисправность подробнее");
@@ -389,7 +389,7 @@
 
       var placeValue = place ? place.value.trim() : "";
       if (place && !placeValue) {
-        markError(place, "Заполните поле");
+        markError(place, "Заполните адрес");
         invalid = true;
       } else if (place && placeValue.length < 3) {
         markError(place, "Укажите улицу и дом");
@@ -432,7 +432,7 @@
         "1. Имя": name ? name.value.trim() : "",
         "2. Телефон": phoneValue,
         "3. Описание дефекта": defect ? defect.value.trim() : "",
-        "4. Местоположение": place ? place.value.trim() : "",
+        "4. Адрес": place ? place.value.trim() : "",
         _subject: "ЗАЯВКА | " + phoneValue,
         _template: "box",
         _captcha: "false"
