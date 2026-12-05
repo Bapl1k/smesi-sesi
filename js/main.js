@@ -410,17 +410,18 @@
       }
 
       if (consent && !consent.checked) {
-        showStatus(
-          form,
-          "error",
-          "<b>Нужно согласие на обработку данных</b>Без него мы не можем принять заявку."
-        );
+        markError(consent, "Нужно согласие на обработку данных");
         invalid = true;
       }
 
       if (invalid) {
         var firstError = form.querySelector(".field.has-error .field__control");
-        if (firstError) firstError.focus();
+        if (firstError) {
+          firstError.focus();
+        } else {
+          var badField = form.querySelector(".field.has-error input");
+          if (badField) badField.focus();
+        }
         return;
       }
 
