@@ -439,10 +439,21 @@
   var zoneMapEl = document.getElementById("zone-map");
   var zoneShapes = window.ZONE_SHAPES || [];
 
+  /* Рамка панорамы — границы России, минимальный зум 5.
+     Дальше страны карта не уезжает, и весь мир не увидеть. */
+  var ZONE_BOUNDS = [[41.0, 19.0], [82.0, 180.0]];
+
   if (zoneMapEl && window.L && zoneShapes.length) {
-    var zoneMap = L.map(zoneMapEl, { scrollWheelZoom: true, zoomControl: true });
+    var zoneMap = L.map(zoneMapEl, {
+      scrollWheelZoom: true,
+      zoomControl: true,
+      minZoom: 5,
+      maxBounds: ZONE_BOUNDS,
+      maxBoundsViscosity: 1.0
+    });
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      minZoom: 5,
       maxZoom: 13,
       attribution: "© OpenStreetMap"
     }).addTo(zoneMap);
