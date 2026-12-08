@@ -1,13 +1,15 @@
 /* ==========================================================================
    messengers.css — кнопки мессенджеров MAX и Telegram
-   Иконки стоят в шапке вместо номера телефона и в контактах.
-   Ссылки пока заглушки (#) — адреса пришлёт заказчик.
+   Логотипы официальные (набор Simple Icons), 44×44 — тач-зона,
+   сама иконка 32×32. Ссылки пока заглушки (#) — адреса пришлёт заказчик.
    ========================================================================== */
 
 .messenger-row {
   display: flex;
   align-items: center;
   gap: 10px;
+  /* В контактах отступ от подписи — как у телефона, адреса и режима работы. */
+  margin-top: 8px;
 }
 
 .messenger {
@@ -17,22 +19,30 @@
   width: 44px;
   height: 44px;
   flex: none;
-  border-radius: var(--radius-sm);
-  color: #fff;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 .messenger:hover {
-  color: #fff;
-  opacity: 0.92;
+  opacity: 0.85;
   transform: translateY(-1px);
 }
 
-/* Цвета брендов, поэтому не из общей палитры, а из токенов брендов. */
-.messenger--max {
-  background: linear-gradient(135deg, var(--brand-max-1) 0%, var(--brand-max-2) 100%);
+.messenger--tg {
+  color: var(--brand-telegram);
 }
 
-.messenger--tg {
-  background: var(--brand-telegram);
+.messenger__icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+/* У MAX официальный логотип — градиентный квадрат, глиф вырезан и просвечивает
+   фоном страницы. Градиент задаётся здесь, чтобы не писать style в разметке. */
+.messenger--max .messenger__stop-1 {
+  stop-color: var(--brand-max-1);
+}
+
+.messenger--max .messenger__stop-2 {
+  stop-color: var(--brand-max-2);
 }

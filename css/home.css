@@ -376,10 +376,12 @@
 
 /* --- Полоса преимуществ --------------------------------------------------- */
 
+/* Полоса преимуществ идёт сразу после героя на белом: раньше карточка
+   наползала на синий фон, и слева с справа от неё было два разных цвета. */
 .feature-strip {
   position: relative;
   z-index: 2;
-  margin-top: -28px;
+  background: var(--surface);
 }
 
 .feature-strip__card {
@@ -441,10 +443,6 @@
 }
 
 @media (min-width: 1024px) {
-  .feature-strip {
-    margin-top: -44px;
-  }
-
   .feature-strip__card {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
