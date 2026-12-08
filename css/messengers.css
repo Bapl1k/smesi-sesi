@@ -1,7 +1,7 @@
 /* ==========================================================================
    messengers.css — кнопки мессенджеров MAX и Telegram
-   Логотипы официальные (набор Simple Icons), 44×44 — тач-зона,
-   сама иконка 32×32. Ссылки пока заглушки (#) — адреса пришлёт заказчик.
+   MAX — логотип картинкой (assets/max.png), Telegram — официальный SVG.
+   Тач-зона 44×44, сама иконка 32×32. Ссылки пока заглушки (#).
    ========================================================================== */
 
 .messenger-row {
@@ -27,22 +27,18 @@
   transform: translateY(-1px);
 }
 
-.messenger--tg {
-  color: var(--brand-telegram);
-}
-
 .messenger__icon {
   display: block;
   width: 32px;
   height: 32px;
+  object-fit: contain;
 }
 
-/* У MAX официальный логотип — градиентный квадрат, глиф вырезан и просвечивает
-   фоном страницы. Градиент задаётся здесь, чтобы не писать style в разметке. */
-.messenger--max .messenger__stop-1 {
-  stop-color: var(--brand-max-1);
+/* У MAX логотип приходит готовой картинкой: масштабируем без искажений. */
+.messenger--max .messenger__icon {
+  object-fit: contain;
 }
 
-.messenger--max .messenger__stop-2 {
-  stop-color: var(--brand-max-2);
+.messenger--tg {
+  color: var(--brand-telegram);
 }
