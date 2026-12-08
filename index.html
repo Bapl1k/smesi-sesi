@@ -18,10 +18,9 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/buttons.css">
   <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/messengers.css">
   <link rel="stylesheet" href="css/forms.css">
   <link rel="stylesheet" href="css/home.css">
-  <link rel="stylesheet" href="css/price.css">
-  <link rel="stylesheet" href="css/contacts.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/utilities.css">
   <link rel="stylesheet" href="assets/vendor/leaflet.css">
@@ -73,7 +72,8 @@
     </nav>
 
     <div class="header__actions">
-      <a class="header__phone" href="tel:+79128805556">+7 (912) 880-55-56</a>
+      <!-- TODO: подставить ссылки на MAX и Telegram, когда заказчик пришлёт -->
+      <a class="messenger messenger--max" href="#" aria-label="Написать в MAX" title="MAX"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4.6c-4.1 0-7.4 3-7.4 6.7 0 2 .9 3.7 2.4 5l-.7 3.4 3.6-1.5c.7.2 1.4.3 2.1.3 4.1 0 7.4-3 7.4-6.7S16.1 4.6 12 4.6Z"/></svg></a><a class="messenger messenger--tg" href="#" aria-label="Написать в Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.6 4.3 3.4 10.9c-.9.3-.9 1.5 0 1.8l4.2 1.4 1.6 5c.2.7 1 .9 1.5.4l2.3-2.2 4.4 3.2c.6.5 1.4.1 1.6-.6l3.3-14.4c.2-1-.4-1.6-1.7-1.2Z"/></svg></a>
       <a class="btn header__cta" href="html/status.html">Проверить статус ремонта</a>
     </div>
 
@@ -88,6 +88,7 @@
         <li><a class="mobile-menu__link" href="html/services.html">Услуги</a></li><li><span class="mobile-menu__link is-disabled" aria-disabled="true">Магазин<span class="tag">этап 2</span></span></li><li><a class="mobile-menu__link" href="html/about.html">О компании</a></li><li><a class="mobile-menu__link" href="html/contacts.html">Контакты</a></li>
       </ul>
       <div class="mobile-menu__foot">
+        <div class="messenger-row"><a class="messenger messenger--max" href="#" aria-label="Написать в MAX" title="MAX"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4.6c-4.1 0-7.4 3-7.4 6.7 0 2 .9 3.7 2.4 5l-.7 3.4 3.6-1.5c.7.2 1.4.3 2.1.3 4.1 0 7.4-3 7.4-6.7S16.1 4.6 12 4.6Z"/></svg></a><a class="messenger messenger--tg" href="#" aria-label="Написать в Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.6 4.3 3.4 10.9c-.9.3-.9 1.5 0 1.8l4.2 1.4 1.6 5c.2.7 1 .9 1.5.4l2.3-2.2 4.4 3.2c.6.5 1.4.1 1.6-.6l3.3-14.4c.2-1-.4-1.6-1.7-1.2Z"/></svg></a></div>
         <a class="mobile-menu__phone" href="tel:+79128805556">+7 (912) 880-55-56</a>
         <a class="btn" href="html/status.html">Проверить статус ремонта</a>
       </div>
@@ -241,28 +242,6 @@
     </div>
   </div>
 
-  <section class="section">
-    <div class="container">
-      <div class="section__head">
-        <div>
-          <h2 class="section__title">Услуги и цены</h2>
-          <p class="section__sub">Самые частые запросы. Точную стоимость мастер назовёт после диагностики.</p>
-        </div>
-        <a class="link-more" href="html/services.html">Все цены</a>
-      </div>
-      
-    <div class="price-table">
-      <table>
-        <caption class="visually-hidden">Услуги и цены сервисного центра «Диполь»</caption>
-        <thead>
-          <tr><th scope="col">Услуга</th><th scope="col">Стоимость</th></tr>
-        </thead>
-        <tbody><tr><td>Диагностика на дому</td><td>700 ₽</td></tr><tr><td>Ремонт телевизоров</td><td>от 3 000 ₽</td></tr><tr><td>Ремонт холодильников</td><td>от 3 500 ₽</td></tr><tr><td>Ремонт стиральных машин</td><td>от 2 500 ₽</td></tr><tr><td>Ремонт посудомоечных машин</td><td>от 3 000 ₽</td></tr><tr><td>Ремонт кофемашин</td><td>от 2 500 ₽</td></tr><tr><td>Ремонт духовых шкафов</td><td>от 2 500 ₽</td></tr><tr><td>Ремонт варочных панелей</td><td>от 2 000 ₽</td></tr><tr><td>Ремонт мелкой техники</td><td>от 1 500 ₽</td></tr><tr><td>Выезд мастера</td><td>бесплатно при ремонте</td></tr></tbody>
-      </table>
-    </div>
-    </div>
-  </section>
-
   <section class="section section--bg">
     <div class="container">
       <h2 class="section__title">Почему выбирают «Диполь»</h2>
@@ -293,40 +272,6 @@
     </div>
   </section>
 
-  <section class="section" id="contacts">
-    <div class="container">
-      <h2 class="section__title">Контакты</h2>
-      <p class="section__sub">Приёмный пункт, склад запчастей и выезд мастера по всему Пермскому краю.</p>
-
-      <div class="contacts-grid mt-28">
-        <div>
-          <div class="contacts-list">
-            <div>
-              <p class="contacts-list__label">Адрес</p>
-              <span class="contacts-list__value">г. Пермь, ул. Анри Барбюса, 60</span>
-            </div>
-            <div>
-              <p class="contacts-list__label">Телефон</p>
-              <a class="contacts-list__value" href="tel:+79128805556">+7 (912) 880-55-56</a>
-            </div>
-            <div>
-              <p class="contacts-list__label">Почта</p>
-              <a class="contacts-list__value" href="mailto:info@dipol-perm.ru">info@dipol-perm.ru</a>
-            </div>
-            <div>
-              <p class="contacts-list__label">Режим работы</p>
-              <span class="contacts-list__value">Пн–Пт 10:00–19:00</span>
-            </div>
-          </div>
-          <a class="btn mt-24" href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%90%D0%BD%D1%80%D0%B8%20%D0%91%D0%B0%D1%80%D0%B1%D1%8E%D1%81%D0%B0%2C%2060" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a>
-        </div>
-
-        <div class="map">
-          <iframe class="map__frame" src="https://yandex.ru/map-widget/v1/?ll=56.229500%2C58.010500&z=11&pt=56.301829,58.028686,pm2rdm" title="Яндекс.Карты: Пермь, улица Анри Барбюса, 60" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="footer">

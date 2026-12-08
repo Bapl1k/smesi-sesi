@@ -17,6 +17,11 @@
   --line-soft: #edf1f6;
   --muted: #5b6b7c;
   --muted-2: #8595a6;
+  /* Фирменные цвета мессенджеров (иконки в шапке и контактах) */
+  --brand-max-1: #7b4dff;
+  --brand-max-2: #2b7bff;
+  --brand-telegram: #2aabee;
+
   --hero-1: #e9f2fa;
   --hero-2: #deebf8;
 

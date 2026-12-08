@@ -35,6 +35,7 @@ css/tokens.css                 переменные: палитра, радиу�
 css/base.css                   сброс, типографика, контейнер, секции
 css/buttons.css                .btn и модификаторы, .tag
 css/header.css                 верхняя полоса, шапка, логотип, меню, бургер
+css/messengers.css             кнопки мессенджеров MAX и Telegram
 css/footer.css                 подвал
 css/forms.css                  поля, капча, сообщения формы
 css/home.css                   первый экран, бегущая строка, карта зоны, преимущества

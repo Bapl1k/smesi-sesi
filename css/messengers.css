@@ -1,0 +1,38 @@
+/* ==========================================================================
+   messengers.css — кнопки мессенджеров MAX и Telegram
+   Иконки стоят в шапке вместо номера телефона и в контактах.
+   Ссылки пока заглушки (#) — адреса пришлёт заказчик.
+   ========================================================================== */
+
+.messenger-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.messenger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.messenger:hover {
+  color: #fff;
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Цвета брендов, поэтому не из общей палитры, а из токенов брендов. */
+.messenger--max {
+  background: linear-gradient(135deg, var(--brand-max-1) 0%, var(--brand-max-2) 100%);
+}
+
+.messenger--tg {
+  background: var(--brand-telegram);
+}

@@ -38,9 +38,10 @@ html/contacts.html             контакты
 html/privacy.html              политика конфиденциальности
 html/consent.html              согласие на обработку персональных данных
 
-css/                           18 файлов по блокам: tokens, base, buttons, header,
-                               footer, forms, home, price, contacts, cta, inner,
-                               cards, status, about, warranty, error, legal, utilities
+css/                           19 файлов по блокам: tokens, base, buttons, header,
+                               messengers, footer, forms, home, price, contacts, cta,
+                               inner, cards, status, about, warranty, error, legal,
+                               utilities
 js/                            9 файлов: app, header, phone-mask, char-counter,
                                captcha, form, zone-map, footer, faq
 assets/                        фавикон и картинки-заглушки
