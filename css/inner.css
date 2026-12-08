@@ -1,0 +1,52 @@
+/* ==========================================================================
+   inner.css — внутренние страницы: шапка страницы
+   page-hero и хлебные крошки.
+   ========================================================================== */
+
+/* --- Внутренние страницы: hero ------------------------------------------- */
+
+.page-hero {
+  background: linear-gradient(180deg, var(--hero-1) 0%, #f7fafd 100%);
+  padding-block: 20px 32px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: var(--muted-2);
+  font-size: 0.78rem;
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent);
+}
+
+.breadcrumbs span {
+  color: #b9c4d0;
+}
+
+.page-hero__title {
+  font-size: clamp(1.75rem, 6.5vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.page-hero__lead {
+  max-width: 52ch;
+  margin-top: 12px;
+  color: #44586c;
+  font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+}
+
+@media (min-width: 1024px) {
+  .page-hero {
+    padding-block: 28px 52px;
+  }
+}

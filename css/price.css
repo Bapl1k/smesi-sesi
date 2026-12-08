@@ -1,0 +1,90 @@
+/* ==========================================================================
+   price.css — таблица цен
+   На мобильных строки превращаются в карточки.
+   ========================================================================== */
+
+/* --- Цены (таблица) ------------------------------------------------------- */
+
+.price-table {
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.price-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.price-table thead {
+  display: none;
+}
+
+.price-table tbody tr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 16px;
+  align-items: center;
+  padding: 15px 18px;
+}
+
+.price-table tbody tr + tr {
+  border-top: 1px solid var(--line-soft);
+}
+
+.price-table td:first-child {
+  color: var(--navy);
+  font-size: 0.92rem;
+}
+
+.price-table td:last-child {
+  color: var(--navy);
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.price-table__note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (min-width: 768px) {
+  .price-table thead {
+    display: table-header-group;
+    background: #f2f7fc;
+  }
+
+  .price-table table {
+    display: table;
+  }
+
+  .price-table thead th {
+    padding: 14px 24px;
+    color: var(--navy);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .price-table thead th:last-child {
+    text-align: left;
+  }
+
+  .price-table tbody tr {
+    display: table-row;
+    padding: 0;
+  }
+
+  .price-table tbody td {
+    padding: 17px 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.95rem;
+  }
+
+  .price-table tbody td:last-child {
+    width: 32%;
+  }
+}

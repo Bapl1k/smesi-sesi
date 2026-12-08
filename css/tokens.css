@@ -1,0 +1,32 @@
+/* ==========================================================================
+   tokens.css — переменные дизайн-системы
+   Палитра, радиусы, тени, шрифт. Цвета меняются только здесь.
+   ========================================================================== */
+
+:root {
+  /* Палитра (снята с концептов в ТЗ) */
+  --navy: #0f2b46;
+  --navy-800: #102d49;
+  --navy-900: #0b2138;
+  --accent: #0b7c86;
+  --accent-dark: #096570;
+  --accent-soft: #e8f3f4;
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --line: #e3e8ef;
+  --line-soft: #edf1f6;
+  --muted: #5b6b7c;
+  --muted-2: #8595a6;
+  --hero-1: #e9f2fa;
+  --hero-2: #deebf8;
+
+  /* Геометрия */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --container: 1140px;
+  --shadow-sm: 0 2px 8px rgba(15, 43, 70, 0.05);
+  --shadow: 0 14px 40px rgba(15, 43, 70, 0.09);
+  --shadow-lg: 0 24px 60px rgba(15, 43, 70, 0.14);
+
+  --font: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}

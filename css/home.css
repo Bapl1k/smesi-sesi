@@ -1,0 +1,549 @@
+/* ==========================================================================
+   home.css — главная: первый экран и блоки
+   Герой, бегущая строка, карта зоны, преимущества, «Почему выбирают».
+   ========================================================================== */
+
+/* --- Hero главной --------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 15% 0%, #f2f8fd 0%, rgba(242, 248, 253, 0) 55%),
+    linear-gradient(180deg, var(--hero-1) 0%, var(--hero-2) 100%);
+  overflow: hidden;
+}
+
+.hero__inner {
+  padding-block: 24px 44px;
+}
+
+/* Бегущая строка брендов */
+.marquee {
+  position: relative;
+  margin-bottom: 32px;
+  padding-block: 8px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  width: max-content;
+  animation: marquee 46s linear infinite;
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee__item {
+  flex: none;
+  color: var(--navy);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+.marquee__item--wide {
+  letter-spacing: 0.12em;
+  font-size: 1.2rem;
+}
+
+/* Начертания ближе к оригинальным логотипам: у бренда свой цвет и трекинг.
+   Когда заказчик пришлёт векторные логотипы, блок .marquee__item меняется
+   на <img src="../assets/brands/<slug>.svg" alt="<Бренд>"> — стили готовы. */
+.marquee__item--sony {
+  color: #111111;
+  letter-spacing: 0.2em;
+}
+
+.marquee__item--bosch {
+  color: #e2001a;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.marquee__item--siemens {
+  color: #009999;
+  letter-spacing: 0.14em;
+}
+
+.marquee__item--beko {
+  color: #e30613;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.marquee__item--lg {
+  color: #a50034;
+}
+
+.marquee__item--liebherr {
+  color: #17283c;
+  letter-spacing: 0.03em;
+}
+
+.marquee__item--haier {
+  color: #0066b3;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.marquee__item--candy {
+  color: #222222;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+}
+
+.marquee__item--samsung {
+  color: #1428a0;
+  letter-spacing: 0;
+}
+
+.marquee__item--indesit {
+  color: #0d5aa7;
+  letter-spacing: 0.04em;
+}
+
+.marquee__item--electrolux {
+  color: #041e42;
+  letter-spacing: 0.02em;
+}
+
+.marquee__item--whirlpool {
+  color: #1d4d8c;
+  letter-spacing: 0.04em;
+}
+
+.marquee__item--gorenje {
+  color: #e30613;
+  letter-spacing: 0.04em;
+}
+
+@media (min-width: 768px) {
+  .marquee__track {
+    gap: 64px;
+  }
+
+  .marquee__item {
+    font-size: 1.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}
+
+.hero__grid {
+  display: grid;
+  gap: 32px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--accent-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.hero__title {
+  font-size: clamp(1.9rem, 7vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.hero__lead {
+  max-width: 46ch;
+  margin-top: 18px;
+  color: #44586c;
+  font-size: clamp(0.98rem, 2.6vw, 1.06rem);
+}
+
+.hero__checks {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.hero__checks li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+
+.hero__checks svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  flex: none;
+  color: var(--accent);
+}
+
+.hero__phone {
+  margin-top: 26px;
+}
+
+.hero__phone a {
+  display: inline-block;
+  color: var(--navy);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.hero__phone a:hover {
+  color: var(--accent);
+}
+
+.hero__phone span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.hero__note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.hero__note::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Карта зоны обслуживания в первом экране */
+.zone {
+  margin-top: 26px;
+  padding: 14px 14px 12px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 14px 40px rgba(15, 43, 70, 0.1);
+}
+
+.zone__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.zone__title {
+  color: var(--navy);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.zone__hint {
+  color: var(--muted-2);
+  font-size: 0.72rem;
+}
+
+/* Восемь городов — две ровные строки: по две кнопки на телефоне
+   и по четыре на десктопе, все одной ширины. */
+.zone__chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 768px) {
+  .zone__chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.zone__chip {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #dce3eb;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.zone__chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.zone__chip.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.zone__map {
+  position: relative;
+  z-index: 0;
+  /* isolate не даёт внутренним слоям Leaflet (z-index 400–700) вылезти
+     поверх прилипшей шапки. */
+  isolation: isolate;
+  height: 340px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #eef2f7;
+}
+
+.zone__map.leaflet-container {
+  font-family: var(--font);
+  font-size: 0.75rem;
+}
+
+/* Leaflet ставит фокус на контейнер при клике по карте — из-за этого
+   вокруг неё появлялась рамка. Гасим её на карте и всём, что внутри
+   (у кнопок-чипов и полей формы фокус остаётся). */
+.zone__map,
+.zone__map:focus,
+.zone__map:focus-visible,
+.zone__map *:focus,
+.zone__map *:focus-visible {
+  outline: none;
+}
+
+.zone__map {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.zone__label {
+  padding: 1px 5px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: none;
+  color: var(--navy);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.zone__label::before {
+  display: none;
+}
+
+/* --- Полоса преимуществ --------------------------------------------------- */
+
+.feature-strip {
+  position: relative;
+  z-index: 2;
+  margin-top: -28px;
+}
+
+.feature-strip__card {
+  display: grid;
+  gap: 0;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.feature-strip__item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.feature-strip__item + .feature-strip__item {
+  border-top: 1px solid var(--line-soft);
+}
+
+.feature-strip__icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+
+.feature-strip__title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.feature-strip__text {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .feature-strip__card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-strip__item + .feature-strip__item {
+    border-top: 0;
+  }
+
+  .feature-strip__item:nth-child(even) {
+    border-left: 1px solid var(--line-soft);
+  }
+
+  .feature-strip__item:nth-child(n + 3) {
+    border-top: 1px solid var(--line-soft);
+  }
+}
+
+@media (min-width: 1024px) {
+  .feature-strip {
+    margin-top: -44px;
+  }
+
+  .feature-strip__card {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .feature-strip__item {
+    padding: 24px 26px;
+  }
+
+  .feature-strip__item:nth-child(n + 3) {
+    border-top: 0;
+  }
+
+  .feature-strip__item + .feature-strip__item {
+    border-left: 1px solid var(--line-soft);
+  }
+}
+
+/* --- Карточки «Почему выбирают» ------------------------------------------- */
+
+.why-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.why-card {
+  position: relative;
+  padding: 22px 20px 24px;
+  border: 1px solid #e7edf4;
+  border-radius: var(--radius);
+  background: #f1f4f8;
+}
+
+.why-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.why-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.why-card__text {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 768px) {
+  .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .why-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__inner {
+    padding-block: 24px 72px;
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 56px;
+    align-items: stretch;
+  }
+
+  /* Левая колонка тянется по высоте формы: если форма выросла
+     от ошибок или растянутого поля, карта добирает высоту и низ
+     обеих карточек совпадает. */
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__content .zone {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__content .zone__map {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 340px;
+  }
+}

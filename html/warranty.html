@@ -14,7 +14,16 @@
   <meta property="og:description" content="Что покрывает гарантия на ремонт бытовой техники, что нет и как воспользоваться гарантией в сервисном центре «Диполь».">
 
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/buttons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/inner.css">
+  <link rel="stylesheet" href="../css/cards.css">
+  <link rel="stylesheet" href="../css/price.css">
+  <link rel="stylesheet" href="../css/warranty.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/utilities.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -40,13 +49,13 @@
 
     <nav class="nav" aria-label="Основная навигация">
       <ul class="nav__list">
-        <li><a class="nav__link" href="../services/index.html">Услуги</a></li><li><span class="nav__link is-disabled" aria-disabled="true">Магазин<span class="tag">этап 2</span></span></li><li><a class="nav__link" href="../about/index.html">О компании</a></li><li><a class="nav__link" href="../contacts/index.html">Контакты</a></li>
+        <li><a class="nav__link" href="services.html">Услуги</a></li><li><span class="nav__link is-disabled" aria-disabled="true">Магазин<span class="tag">этап 2</span></span></li><li><a class="nav__link" href="about.html">О компании</a></li><li><a class="nav__link" href="contacts.html">Контакты</a></li>
       </ul>
     </nav>
 
     <div class="header__actions">
       <a class="header__phone" href="tel:+79128805556">+7 (912) 880-55-56</a>
-      <a class="btn header__cta" href="../status/index.html">Проверить статус ремонта</a>
+      <a class="btn header__cta" href="status.html">Проверить статус ремонта</a>
     </div>
 
     <button class="burger" type="button" aria-label="Открыть меню" aria-controls="mobile-menu" aria-expanded="false">
@@ -57,11 +66,11 @@
   <div class="mobile-menu" id="mobile-menu" hidden>
     <div class="container">
       <ul class="mobile-menu__list">
-        <li><a class="mobile-menu__link" href="../services/index.html">Услуги</a></li><li><span class="mobile-menu__link is-disabled" aria-disabled="true">Магазин<span class="tag">этап 2</span></span></li><li><a class="mobile-menu__link" href="../about/index.html">О компании</a></li><li><a class="mobile-menu__link" href="../contacts/index.html">Контакты</a></li>
+        <li><a class="mobile-menu__link" href="services.html">Услуги</a></li><li><span class="mobile-menu__link is-disabled" aria-disabled="true">Магазин<span class="tag">этап 2</span></span></li><li><a class="mobile-menu__link" href="about.html">О компании</a></li><li><a class="mobile-menu__link" href="contacts.html">Контакты</a></li>
       </ul>
       <div class="mobile-menu__foot">
         <a class="mobile-menu__phone" href="tel:+79128805556">+7 (912) 880-55-56</a>
-        <a class="btn" href="../status/index.html">Проверить статус ремонта</a>
+        <a class="btn" href="status.html">Проверить статус ремонта</a>
       </div>
     </div>
   </div>
@@ -72,7 +81,7 @@
   
   <section class="page-hero">
     <div class="container">
-      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Гарантия</span></nav>
+      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Гарантия</span></nav>
       <h1 class="page-hero__title">Гарантия</h1>
       <p class="page-hero__lead">Даём гарантию на работы и запчасти. Если что-то пойдёт не так — переделаем бесплатно.</p>
     </div>
@@ -143,20 +152,20 @@
       <div>
         <p class="footer__title">Ремонт</p>
         <ul class="footer__list">
-          <li><a href="../services/index.html">Телевизоры</a></li>
-          <li><a href="../services/index.html">Холодильники</a></li>
-          <li><a href="../services/index.html">Стиральные машины</a></li>
-          <li><a href="../services/index.html">Кофемашины</a></li>
+          <li><a href="services.html">Телевизоры</a></li>
+          <li><a href="services.html">Холодильники</a></li>
+          <li><a href="services.html">Стиральные машины</a></li>
+          <li><a href="services.html">Кофемашины</a></li>
         </ul>
       </div>
 
       <div>
         <p class="footer__title">Информация</p>
         <ul class="footer__list">
-          <li><a href="../about/index.html">О компании</a></li>
-          <li><a href="../warranty/index.html">Гарантия</a></li>
-          <li><a href="../privacy/index.html">Политика конфиденциальности</a></li>
-          <li><a href="../consent/index.html">Согласие на обработку ПД</a></li>
+          <li><a href="about.html">О компании</a></li>
+          <li><a href="warranty.html">Гарантия</a></li>
+          <li><a href="privacy.html">Политика конфиденциальности</a></li>
+          <li><a href="consent.html">Согласие на обработку ПД</a></li>
         </ul>
       </div>
 
@@ -177,6 +186,9 @@
     </div>
   </div>
 </footer>
-  <script src="../js/main.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/header.js"></script>
+  <script src="../js/faq.js"></script>
+  <script src="../js/footer.js"></script>
 </body>
 </html>
