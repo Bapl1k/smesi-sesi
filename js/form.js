@@ -52,23 +52,12 @@
     if (error) error.textContent = message;
   };
 
-  /* Одна попытка отправки. Поля уходят обычной формой — FormSubmit
-     складывает из них письмо.
+  /* Одна попытка отправки.
 
-     Почему no-cors. Ответ релея сайту не нужен, а прочитать его браузер всё
-     равно не даёт: FormSubmit не отвечает CORS-заголовками, поэтому fetch
-     падал с «Failed to fetch» уже после того, как письмо ушло. В режиме
-     no-cors запрос уходит без предварительной проверки, ответ приходит
-     пустым, а настоящую ошибку сети (нет интернета, домен не отвечает)
-     браузер по-прежнему сообщает исключением — её и показываем клиенту. */
-  var toFormBody = function (payload) {
-    var body = new URLSearchParams();
-    Object.keys(payload).forEach(function (key) {
-      body.append(key, payload[key]);
-    });
-    return body;
-  };
-
+     Релей — Web3Forms: он принимает JSON и отвечает JSON с CORS-заголовками,
+     поэтому ответ читается и сайт знает правду: ушло или релей отказал.
+     Ключ доступа лежит в разметке (`data-access-key` у формы) — он публичный,
+     это не секрет, так у сервиса и задумано. */
   var postRequest = function (endpoint, payload) {
     var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = controller
@@ -83,12 +72,39 @@
 
     return fetch(endpoint, {
       method: "POST",
-      mode: "no-cors",
-      body: toFormBody(payload),
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(payload),
       signal: controller ? controller.signal : undefined
     })
-      .then(function () {
+      .then(function (response) {
         done();
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+        return response
+          .json()
+          .then(function (data) {
+            /* Формат релея: {"success": "true" | "false", "message": "..."}.
+               Отказ приходит с HTTP 200, поэтому статуса мало — смотрим тело. */
+            if (window.console && window.console.info) {
+              window.console.info("[Диполь] ответ Web3Forms:", data);
+            }
+            if (data && String(data.success) === "false") {
+              throw new Error("отказ релея: " + (data.message || "без пояснения"));
+            }
+            return data;
+          })
+          .catch(function (error) {
+            /* Тело не разобралось — значит это не наш релей или его
+               поломка, молча считать успехом нельзя. */
+            if (error instanceof SyntaxError) {
+              throw new Error("нечитаемый ответ релея");
+            }
+            throw error;
+          });
       })
       .catch(function (error) {
         done();
@@ -205,16 +221,18 @@
       }
 
       var endpoint = form.getAttribute("data-endpoint") || "";
+      var accessKey = form.getAttribute("data-access-key") || "";
       var phoneValue = phone ? phone.value : "";
 
+      /* Тема письма — из ТЗ, остальные поля релей переносит в тело письма. */
       var payload = {
+        access_key: accessKey,
+        from_name: "Сайт «Диполь»",
+        subject: "ЗАЯВКА | " + phoneValue,
         "1. Имя": name ? name.value.trim() : "",
         "2. Телефон": phoneValue,
         "3. Описание дефекта": defect ? defect.value.trim() : "",
-        "4. Местоположение": place ? place.value.trim() : "",
-        _subject: "ЗАЯВКА | " + phoneValue,
-        _template: "box",
-        _captcha: "false"
+        "4. Местоположение": place ? place.value.trim() : ""
       };
 
       var restore = function () {
@@ -269,9 +287,16 @@
         restore();
       };
 
-      if (!endpoint) {
-        /* Без адреса отправки не притворяемся, что письмо ушло. */
-        fail();
+      if (!endpoint || !accessKey) {
+        /* Без адреса и ключа не притворяемся, что письмо ушло. */
+        fail(new Error("не задан data-endpoint или data-access-key"));
+        return;
+      }
+
+      /* Без сети fetch падает так же, как при нечитаемом ответе, поэтому
+         единственный честный случай ошибки проверяем до запроса. */
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        fail(new Error("нет сети"));
         return;
       }
 
