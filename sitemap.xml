@@ -32,6 +32,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://dipol-perm.ru/news/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://dipol-perm.ru/privacy/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>

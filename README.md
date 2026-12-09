@@ -13,12 +13,13 @@
 
 | Страница | URL | Состояние |
 |---|---|---|
-| Главная | `/` | свёрстана, форма отправляет заявку на почту, карта зоны выезда |
+| Главная | `/` | свёрстана, форма отправляет заявку на почту, карточки новостей |
 | Услуги и цены | `/services/` | свёрстана |
 | Статус ремонта | `/status/` | свёрстана |
 | О компании | `/about/` | свёрстана |
 | Гарантия | `/warranty/` | свёрстана |
 | Контакты | `/contacts/` | свёрстана, карта Яндекс |
+| Новости | `/news/` | свёрстана, данные из `data/news.json` |
 | Политика ПД | `/privacy/` | текст-заготовка |
 | Согласие на обработку ПД | `/consent/` | текст-заготовка |
 | 404 | `404.html` | свёрстана |
@@ -38,16 +39,17 @@ html/contacts.html             контакты
 html/privacy.html              политика конфиденциальности
 html/consent.html              согласие на обработку персональных данных
 html/news.html                 новости
-html/admin.html                панель управления новостями (скрытая)
 
-css/                           21 файл по блокам: tokens, base, buttons, header,
+css/                           20 файлов по блокам: tokens, base, buttons, header,
                                messengers, footer, forms, home, news, price, contacts,
-                               cta, inner, cards, status, about, warranty, error, legal,
-                               admin, utilities
-js/                            12 файлов: app, header, phone-mask, name-input,
-                               char-counter, captcha, form, prices-sheet, news, admin,
+                               cta, inner, cards, status, about, warranty, error,
+                               legal, utilities
+js/                            11 файлов: app, header, phone-mask, name-input,
+                               char-counter, captcha, form, prices-sheet, news,
                                footer, faq
 data/news.json                 новости сайта (публичный список)
+admin/                         PHP-админка новостей (нужен PHP)
+uploads/news/                  картинки новостей
 assets/                        фавикон и картинки
 AGENTS.md                      правила проекта: стек, стиль, чек-лист
 CONTRIBUTING.md                как работаем в git
@@ -125,6 +127,14 @@ python -m http.server 8000
 Если таблица недоступна или в браузере выключен JavaScript, посетитель видит
 **запасные цены** — они лежат прямо в `html/services.html`. Их надо обновлять
 вместе с таблицей. ID таблицы — константа `SHEET_ID` в `js/prices-sheet.js`.
+
+## Админка новостей
+
+`/admin/` — PHP-админка для заказчика: вход по логину, добавление и правка новостей,
+черновики, загрузка картинок. Требует PHP: на GitHub Pages её не будет, локально —
+`php -S localhost:8000`. Логин и PBKDF2-хэш пароля лежат в `admin/config.php`.
+
+Вход скрытый — пять кликов по году в подвале, ссылки в меню нет.
 
 ## Что дальше
 

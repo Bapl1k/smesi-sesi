@@ -13,11 +13,11 @@
   });
 
   /* --- Скрытый вход в панель управления ---------------------------------
-     Пять кликов по году в подвале открывают /html/admin.html. В меню
+     Пять кликов по году в подвале открывают PHP-админку /admin/. В меню
      ссылки нет — так попросил заказчик.
      ---------------------------------------------------------------------- */
   var adminUrl =
-    window.location.pathname.indexOf("/html/") === -1 ? "html/admin.html" : "admin.html";
+    window.location.pathname.indexOf("/html/") === -1 ? "admin/" : "../admin/";
   var clicks = 0;
   var timer = null;
 

@@ -87,10 +87,18 @@
     title.textContent = item.title || "";
     body.appendChild(title);
 
-    var text = document.createElement("p");
-    text.className = "news-card__text";
-    text.textContent = (linkPrefix ? item.subtitle : item.text) || item.subtitle || "";
-    body.appendChild(text);
+    /* На главной — короткий анонс, на странице новостей — текст абзацами:
+       админка сохраняет их через перевод строки. */
+    var chunks = linkPrefix
+      ? [item.subtitle || ""]
+      : String(item.text || item.subtitle || "").split(/\n+/);
+
+    chunks.forEach(function (chunk) {
+      var text = document.createElement("p");
+      text.className = "news-card__text";
+      text.textContent = chunk;
+      body.appendChild(text);
+    });
 
     if (linkPrefix && item.id) {
       var link = document.createElement("a");
