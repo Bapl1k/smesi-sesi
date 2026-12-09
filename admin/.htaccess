@@ -1,0 +1,11 @@
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.(json|tmp|log|md)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>

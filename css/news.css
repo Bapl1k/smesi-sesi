@@ -1,0 +1,52 @@
+/* ===== Новости: карточки для главной и страницы «Все новости» ===== */
+
+.news-block{margin-top:28px}
+.news-block__head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.news-block__title{font:800 18px/1.2 "Segoe UI",Arial,sans-serif;color:#0f2b46;margin:0}
+.news-block__all{font:600 13px/1 "Segoe UI",Arial,sans-serif;color:#0b7c86;text-decoration:none;white-space:nowrap}
+.news-block__all:hover{color:#08636b}
+
+.news-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.news-card{background:#fff;border:1px solid #e3e9f0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;font:inherit;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.news-card:hover{box-shadow:0 14px 30px rgba(15,43,70,.10);transform:translateY(-2px)}
+.news-card__img{height:108px;background:linear-gradient(140deg,#e9eff6,#d6e1ec);display:grid;place-items:center;position:relative;overflow:hidden}
+.news-card__img img{width:100%;height:100%;object-fit:cover;display:block}
+.news-card__img svg{width:36px;height:36px;stroke:#8fa6bc;fill:none;stroke-width:1.4}
+.news-card__tag{position:absolute;left:12px;top:12px;background:#fff;color:#0b7c86;border-radius:16px;padding:5px 10px;font:700 10px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.3px}
+.news-card__body{padding:13px 14px 15px;display:flex;flex-direction:column;flex:1}
+.news-card__date{font:500 11px/1 "Segoe UI",Arial,sans-serif;color:#6b7a8c;margin-bottom:6px}
+.news-card__title{font:700 15px/1.35 "Segoe UI",Arial,sans-serif;color:#0f2b46;margin:0 0 6px}
+.news-card__text{font:400 12.5px/1.45 "Segoe UI",Arial,sans-serif;color:#6b7a8c;margin:0}
+.news-card__more{margin-top:auto;padding-top:10px;font:600 12.5px/1 "Segoe UI",Arial,sans-serif;color:#0b7c86}
+
+/* страница «Все новости» */
+.news-page{padding:34px 0 60px}
+.news-page__head{margin-bottom:24px}
+.news-page__title{font:800 34px/1.15 "Segoe UI",Arial,sans-serif;color:#0f2b46;margin:0 0 8px}
+.news-page__sub{font:400 16px/1.5 "Segoe UI",Arial,sans-serif;color:#6b7a8c;margin:0}
+.news-page .news-cards{grid-template-columns:repeat(3,1fr);gap:20px}
+.news-page .news-card__img{height:150px}
+.news-page .news-card__title{font-size:17px}
+
+/* модальное окно новости */
+.news-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;background:rgba(15,43,70,.55);overflow-y:auto}
+.news-modal.is-open{display:flex}
+.news-modal__dialog{width:100%;max-width:720px;background:#fff;border-radius:16px;overflow:hidden;position:relative}
+.news-modal__close{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#0f2b46;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(15,43,70,.15)}
+.news-modal__img{width:100%;height:220px;object-fit:cover;display:block;background:#e9eff6}
+.news-modal__body{padding:22px 26px 28px}
+.news-modal__date{font:500 12px/1 "Segoe UI",Arial,sans-serif;color:#6b7a8c}
+.news-modal__title{font:800 24px/1.25 "Segoe UI",Arial,sans-serif;color:#0f2b46;margin:8px 0 10px}
+.news-modal__sub{font:400 15px/1.5 "Segoe UI",Arial,sans-serif;color:#4a6076;margin:0 0 16px}
+.news-modal__text p{font:400 15px/1.65 "Segoe UI",Arial,sans-serif;color:#3b4c5e;margin:0 0 12px}
+.news-empty{font:400 14px/1.5 "Segoe UI",Arial,sans-serif;color:#6b7a8c}
+
+@media(max-width:900px){
+  .news-cards,.news-page .news-cards{grid-template-columns:1fr}
+  .news-page__title{font-size:26px}
+}
+@media(max-width:600px){
+  .news-modal{padding:16px 10px}
+  .news-modal__img{height:170px}
+  .news-modal__body{padding:18px}
+}

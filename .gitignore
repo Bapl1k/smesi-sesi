@@ -22,3 +22,5 @@ desktop.ini
 # логи и временные файлы
 *.log
 npm-debug.log*
+
+_cr/
