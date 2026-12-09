@@ -92,13 +92,52 @@
   <section class="section">
     <div class="container">
       
-    <div class="price-table">
+    <div class="price-table" data-prices>
       <table>
         <caption class="visually-hidden">Услуги и цены сервисного центра «Диполь»</caption>
         <thead>
-          <tr><th scope="col">Услуга</th><th scope="col">Стоимость</th></tr>
+          <tr>
+            <th scope="col">Тип услуги</th>
+            <th scope="col">Диагностика</th>
+            <th scope="col">Ремонт</th>
+            <th scope="col">Выезд</th>
+          </tr>
         </thead>
-        <tbody><tr><td>Диагностика на дому</td><td>700 ₽</td></tr><tr><td>Ремонт телевизоров</td><td>от 3 000 ₽</td></tr><tr><td>Ремонт холодильников</td><td>от 3 500 ₽</td></tr><tr><td>Ремонт стиральных машин</td><td>от 2 500 ₽</td></tr><tr><td>Ремонт посудомоечных машин</td><td>от 3 000 ₽</td></tr><tr><td>Ремонт кофемашин</td><td>от 2 500 ₽</td></tr><tr><td>Ремонт духовых шкафов</td><td>от 2 500 ₽</td></tr><tr><td>Ремонт варочных панелей</td><td>от 2 000 ₽</td></tr><tr><td>Ремонт мелкой техники</td><td>от 1 500 ₽</td></tr><tr><td>Ремонт по гарантии</td><td>бесплатно</td></tr><tr><td>Выезд мастера</td><td>бесплатно при ремонте</td></tr></tbody>
+        <!-- Запасные цены: показываются, если таблица заказчика недоступна
+             или в браузере выключен JavaScript. Сейчас тут тестовые значения
+             из Google Таблицы; при появлении реальных цен строки обновляются. -->
+        <tbody data-prices-body>
+          <tr>
+            <td data-label="Тип услуги">Ремонт телевизоров</td>
+            <td data-label="Диагностика">1 000 ₽</td>
+            <td data-label="Ремонт">100 ₽</td>
+            <td data-label="Выезд">10 ₽</td>
+          </tr>
+          <tr>
+            <td data-label="Тип услуги">Ремонт холодильников</td>
+            <td data-label="Диагностика">2 000 ₽</td>
+            <td data-label="Ремонт">200 ₽</td>
+            <td data-label="Выезд">20 ₽</td>
+          </tr>
+          <tr>
+            <td data-label="Тип услуги">Ремонт стиральных машин</td>
+            <td data-label="Диагностика">3 000 ₽</td>
+            <td data-label="Ремонт">300 ₽</td>
+            <td data-label="Выезд">30 ₽</td>
+          </tr>
+          <tr>
+            <td data-label="Тип услуги">Ремонт посудомоечных машин</td>
+            <td data-label="Диагностика">4 000 ₽</td>
+            <td data-label="Ремонт">400 ₽</td>
+            <td data-label="Выезд">40 ₽</td>
+          </tr>
+          <tr>
+            <td data-label="Тип услуги">Ремонт кофемашин</td>
+            <td data-label="Диагностика">5 000 ₽</td>
+            <td data-label="Ремонт">500 ₽</td>
+            <td data-label="Выезд">50 ₽</td>
+          </tr>
+        </tbody>
       </table>
     </div>
       <p class="price-table__note">Итоговая цена зависит от модели и неисправности. Выезд мастера бесплатный при согласии на ремонт.</p>
@@ -167,6 +206,7 @@
 </footer>
   <script src="../js/app.js"></script>
   <script src="../js/header.js"></script>
+  <script src="../js/prices-sheet.js"></script>
   <script src="../js/footer.js"></script>
 </body>
 </html>

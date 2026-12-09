@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/messengers.css">
   <link rel="stylesheet" href="css/forms.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/price.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/utilities.css">
   <link rel="stylesheet" href="assets/vendor/leaflet.css">
@@ -242,6 +243,68 @@
     </div>
   </div>
 
+  <section class="section" id="prices">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <h2 class="section__title">Услуги и цены</h2>
+          <p class="section__sub">Цены ведёт сервисный центр — на сайте они обновляются автоматически.</p>
+        </div>
+        <a class="link-more" href="html/services.html">Все услуги</a>
+      </div>
+
+      <div class="price-table" data-prices>
+        <table>
+          <caption class="visually-hidden">Услуги и цены сервисного центра «Диполь»</caption>
+          <thead>
+            <tr>
+              <th scope="col">Тип услуги</th>
+              <th scope="col">Диагностика</th>
+              <th scope="col">Ремонт</th>
+              <th scope="col">Выезд</th>
+            </tr>
+          </thead>
+          <!-- Запасные цены: показываются, если таблица заказчика недоступна
+               или в браузере выключен JavaScript. Обновлять вместе с таблицей. -->
+          <tbody data-prices-body>
+            <tr>
+              <td data-label="Тип услуги">Ремонт телевизоров</td>
+              <td data-label="Диагностика">1 000 ₽</td>
+              <td data-label="Ремонт">100 ₽</td>
+              <td data-label="Выезд">10 ₽</td>
+          </tr>
+            <tr>
+              <td data-label="Тип услуги">Ремонт холодильников</td>
+              <td data-label="Диагностика">2 000 ₽</td>
+              <td data-label="Ремонт">200 ₽</td>
+              <td data-label="Выезд">20 ₽</td>
+          </tr>
+            <tr>
+              <td data-label="Тип услуги">Ремонт стиральных машин</td>
+              <td data-label="Диагностика">3 000 ₽</td>
+              <td data-label="Ремонт">300 ₽</td>
+              <td data-label="Выезд">30 ₽</td>
+          </tr>
+            <tr>
+              <td data-label="Тип услуги">Ремонт посудомоечных машин</td>
+              <td data-label="Диагностика">4 000 ₽</td>
+              <td data-label="Ремонт">400 ₽</td>
+              <td data-label="Выезд">40 ₽</td>
+          </tr>
+            <tr>
+              <td data-label="Тип услуги">Ремонт кофемашин</td>
+              <td data-label="Диагностика">5 000 ₽</td>
+              <td data-label="Ремонт">500 ₽</td>
+              <td data-label="Выезд">50 ₽</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="price-table__note">Итоговая цена зависит от модели и неисправности. Выезд мастера бесплатный при согласии на ремонт.</p>
+    </div>
+  </section>
+
   <section class="section section--bg">
     <div class="container">
       <h2 class="section__title">Почему выбирают «Диполь»</h2>
@@ -332,6 +395,7 @@
   <script src="js/captcha.js"></script>
   <script src="js/form.js"></script>
   <script src="js/zone-map.js"></script>
+  <script src="js/prices-sheet.js"></script>
   <script src="js/footer.js"></script>
 </body>
 </html>
