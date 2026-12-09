@@ -24,3 +24,7 @@ desktop.ini
 npm-debug.log*
 
 _cr/
+
+# картинки новостей грузятся на сервер, в git им не место
+uploads/news/*
+!uploads/news/.gitkeep
