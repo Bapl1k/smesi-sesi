@@ -15,7 +15,7 @@
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="css/news.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -59,7 +59,7 @@
 
     <nav class="nav" aria-label="Основная навигация">
       <ul class="nav__list">
-        <li><a class="nav__link" href="services/index.html">Услуги</a></li><li><span class="nav__link is-disabled" aria-disabled="true">Магазин<span class="tag">этап 2</span></span></li><li><a class="nav__link" href="about/index.html">О компании</a></li><li><a class="nav__link" href="contacts/index.html">Контакты</a></li>
+        <li><a class="nav__link" href="services/index.html">Услуги</a></li><li><span class="nav__link is-disabled" aria-disabled="true">Магазин<span class="tag">этап 2</span></span></li><li><a class="nav__link" href="news/index.html">Новости</a></li><li><a class="nav__link" href="about/index.html">О компании</a></li><li><a class="nav__link" href="contacts/index.html">Контакты</a></li>
       </ul>
     </nav>
 
@@ -76,7 +76,7 @@
   <div class="mobile-menu" id="mobile-menu" hidden>
     <div class="container">
       <ul class="mobile-menu__list">
-        <li><a class="mobile-menu__link" href="services/index.html">Услуги</a></li><li><span class="mobile-menu__link is-disabled" aria-disabled="true">Магазин<span class="tag">этап 2</span></span></li><li><a class="mobile-menu__link" href="about/index.html">О компании</a></li><li><a class="mobile-menu__link" href="contacts/index.html">Контакты</a></li>
+        <li><a class="mobile-menu__link" href="services/index.html">Услуги</a></li><li><span class="mobile-menu__link is-disabled" aria-disabled="true">Магазин<span class="tag">этап 2</span></span></li><li><a class="mobile-menu__link" href="news/index.html">Новости</a></li><li><a class="mobile-menu__link" href="about/index.html">О компании</a></li><li><a class="mobile-menu__link" href="contacts/index.html">Контакты</a></li>
       </ul>
       <div class="mobile-menu__foot">
         <a class="mobile-menu__phone" href="tel:+79128805556">+7 (912) 880-55-56</a>
@@ -112,19 +112,12 @@
           </div>
           <p class="hero__note">Перезвоним в течение 15 минут и согласуем время визита</p>
 
-          <section class="zone" aria-label="Зона обслуживания">
-            <div class="zone__head">
-              <p class="zone__title">Зона выезда мастера</p>
+          <section class="news-block" aria-label="Новости" data-news data-src="data/news.json" data-base="">
+            <div class="news-block__head">
+              <h2 class="news-block__title">Новости</h2>
+              <a class="news-block__all" href="news/index.html">Все новости →</a>
             </div>
-
-            <div class="zone__chips" role="group" aria-label="Города зоны обслуживания" id="zone-chips"></div>
-
-            <div class="zone__map" id="zone-map"></div>
-
-            <noscript>
-              <p class="zone__hint">Для карты нужен JavaScript. Зона выезда: Пермь, Краснокамск, Нытва,
-              Добрянка, Чусовой, Лысьва, Кунгур, Соликамск.</p>
-            </noscript>
+            <div class="news-cards" data-news-cards></div>
           </section>
         </div>
 
@@ -366,8 +359,7 @@
     </div>
   </div>
 </footer>
-  <script src="assets/vendor/leaflet.js"></script>
-  <script src="assets/zones.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/news.js"></script>
 </body>
 </html>

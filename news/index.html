@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новости — Сервисный центр «Диполь»</title>
+  <meta name="description" content="Новости сервисного центра «Диполь» в Перми: график работы, советы мастеров и изменения в услугах.">
+  <meta name="theme-color" content="#0f2b46">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/news.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<div class="site-top">
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__list">
+        <a class="topbar__item" href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%90%D0%BD%D1%80%D0%B8%20%D0%91%D0%B0%D1%80%D0%B1%D1%8E%D1%81%D0%B0%2C%2060" target="_blank" rel="noopener">
+          <span>г. Пермь, ул. Анри Барбюса, 60</span>
+        </a>
+        <span class="topbar__item topbar__item--hours"><span>Пн–Пт 10:00–19:00</span></span>
+      </div>
+      <a class="topbar__phone" href="tel:+79128805556"><span>+7 (912) 880-55-56</span></a>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="../index.html" aria-label="Диполь, сервисный центр — на главную">
+        <span class="logo__name">ДИПОЛЬ</span>
+        <span class="logo__tag">Сервисный центр</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="../services/index.html">Услуги</a></li>
+          <li><span class="nav__link is-disabled" aria-disabled="true">Магазин<span class="tag">этап 2</span></span></li>
+          <li><a class="nav__link is-active" href="index.html" aria-current="page">Новости</a></li>
+          <li><a class="nav__link" href="../about/index.html">О компании</a></li>
+          <li><a class="nav__link" href="../contacts/index.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+79128805556">+7 (912) 880-55-56</a>
+        <a class="btn header__cta" href="../status/index.html">Проверить статус ремонта</a>
+      </div>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-controls="mobile-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="container">
+        <ul class="mobile-menu__list">
+          <li><a class="mobile-menu__link" href="../services/index.html">Услуги</a></li>
+          <li><span class="mobile-menu__link is-disabled" aria-disabled="true">Магазин<span class="tag">этап 2</span></span></li>
+          <li><a class="mobile-menu__link" href="index.html">Новости</a></li>
+          <li><a class="mobile-menu__link" href="../about/index.html">О компании</a></li>
+          <li><a class="mobile-menu__link" href="../contacts/index.html">Контакты</a></li>
+        </ul>
+        <div class="mobile-menu__foot">
+          <a class="mobile-menu__phone" href="tel:+79128805556">+7 (912) 880-55-56</a>
+          <a class="btn" href="../status/index.html">Проверить статус ремонта</a>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+  <section class="news-page">
+    <div class="container">
+      <nav aria-label="Хлебные крошки" style="font-size:13px;color:#6b7a8c;margin-bottom:14px">
+        <a href="../index.html" style="color:#6b7a8c">Главная</a> <span>/</span> <span>Новости</span>
+      </nav>
+      <div class="news-page__head">
+        <h1 class="news-page__title">Новости</h1>
+        <p class="news-page__sub">График работы, советы мастеров и новости сервиса.</p>
+      </div>
+
+      <section class="news-block" data-news data-src="../data/news.json" data-base="../">
+        <div class="news-cards" data-news-cards></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="../index.html">
+          <span class="logo__name">ДИПОЛЬ</span>
+          <span class="logo__tag">Сервисный центр</span>
+        </a>
+        <p class="footer__about">Ремонт бытовой техники в Перми с выездом мастера. Диагностика, ремонт и продажа запчастей.</p>
+      </div>
+
+      <div>
+        <p class="footer__title">Ремонт</p>
+        <ul class="footer__list">
+          <li><a href="../services/index.html">Телевизоры</a></li>
+          <li><a href="../services/index.html">Холодильники</a></li>
+          <li><a href="../services/index.html">Стиральные машины</a></li>
+          <li><a href="../services/index.html">Кофемашины</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__title">Информация</p>
+        <ul class="footer__list">
+          <li><a href="./index.html">Новости</a></li>
+          <li><a href="../about/index.html">О компании</a></li>
+          <li><a href="../warranty/index.html">Гарантия</a></li>
+          <li><a href="../privacy/index.html">Политика конфиденциальности</a></li>
+          <li><a href="../consent/index.html">Согласие на обработку ПД</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__title">Контакты</p>
+        <ul class="footer__list">
+          <li><a href="tel:+79128805556">+7 (912) 880-55-56</a></li>
+          <li><a href="mailto:info@dipol-perm.ru">info@dipol-perm.ru</a></li>
+          <li><span>г. Пермь, ул. Анри Барбюса, 60</span></li>
+          <li><span>Пн–Пт 10:00–19:00</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Сервисный центр «Диполь». Все права защищены.</span>
+      <span>Информация на сайте не является публичной офертой.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/news.js"></script>
+</body>
+</html>
