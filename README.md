@@ -37,14 +37,18 @@ html/warranty.html             гарантия
 html/contacts.html             контакты
 html/privacy.html              политика конфиденциальности
 html/consent.html              согласие на обработку персональных данных
+html/news.html                 новости
+html/admin.html                панель управления новостями (скрытая)
 
-css/                           19 файлов по блокам: tokens, base, buttons, header,
-                               messengers, footer, forms, home, price, contacts, cta,
-                               inner, cards, status, about, warranty, error, legal,
-                               utilities
-js/                            10 файлов: app, header, phone-mask, char-counter,
-                               captcha, form, prices-sheet, zone-map, footer, faq
-assets/                        фавикон и картинки-заглушки
+css/                           21 файл по блокам: tokens, base, buttons, header,
+                               messengers, footer, forms, home, news, price, contacts,
+                               cta, inner, cards, status, about, warranty, error, legal,
+                               admin, utilities
+js/                            12 файлов: app, header, phone-mask, name-input,
+                               char-counter, captcha, form, prices-sheet, news, admin,
+                               footer, faq
+data/news.json                 новости сайта (публичный список)
+assets/                        фавикон и картинки
 AGENTS.md                      правила проекта: стек, стиль, чек-лист
 CONTRIBUTING.md                как работаем в git
 ```

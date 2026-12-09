@@ -21,10 +21,9 @@
   <link rel="stylesheet" href="css/messengers.css">
   <link rel="stylesheet" href="css/forms.css">
   <link rel="stylesheet" href="css/home.css">
-  <link rel="stylesheet" href="css/price.css">
+  <link rel="stylesheet" href="css/news.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/utilities.css">
-  <link rel="stylesheet" href="assets/vendor/leaflet.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -122,21 +121,16 @@
             <span>Пн–Пт с 10:00 до 19:00</span>
           </div>
           <p class="hero__note">Перезвоним в течение 15 минут и согласуем время визита</p>
-
-          <section class="zone" aria-label="Зона обслуживания">
-            <div class="zone__head">
-              <p class="zone__title">Зона выезда мастера</p>
+          <section class="news" aria-label="Новости">
+            <div class="news__head">
+              <h2 class="news__title">Новости</h2>
+              <a class="link-more" href="html/news.html">Все новости</a>
             </div>
-
-            <div class="zone__chips" role="group" aria-label="Города зоны обслуживания" id="zone-chips"></div>
-
-            <div class="zone__map" id="zone-map"></div>
-
-            <noscript>
-              <p class="zone__hint">Для карты нужен JavaScript. Зона выезда: Пермь, Краснокамск, Нытва,
-              Добрянка, Чусовой, Лысьва, Кунгур, Соликамск, Березники.</p>
-            </noscript>
+            <div class="news__list" data-news data-news-source="data/news.json"
+                 data-news-limit="2" data-news-link="html/news.html"></div>
           </section>
+
+
         </div>
 
         
@@ -243,67 +237,6 @@
     </div>
   </div>
 
-  <section class="section" id="prices">
-    <div class="container">
-      <div class="section__head">
-        <div>
-          <h2 class="section__title">Услуги и цены</h2>
-          <p class="section__sub">Цены ведёт сервисный центр — на сайте они обновляются автоматически.</p>
-        </div>
-        <a class="link-more" href="html/services.html">Все услуги</a>
-      </div>
-
-      <div class="price-table" data-prices>
-        <table>
-          <caption class="visually-hidden">Услуги и цены сервисного центра «Диполь»</caption>
-          <thead>
-            <tr>
-              <th scope="col">Тип услуги</th>
-              <th scope="col">Диагностика</th>
-              <th scope="col">Ремонт</th>
-              <th scope="col">Выезд</th>
-            </tr>
-          </thead>
-          <!-- Запасные цены: показываются, если таблица заказчика недоступна
-               или в браузере выключен JavaScript. Обновлять вместе с таблицей. -->
-          <tbody data-prices-body>
-            <tr>
-              <td data-label="Тип услуги">Ремонт телевизоров</td>
-              <td data-label="Диагностика">1 000 ₽</td>
-              <td data-label="Ремонт">100 ₽</td>
-              <td data-label="Выезд">10 ₽</td>
-          </tr>
-            <tr>
-              <td data-label="Тип услуги">Ремонт холодильников</td>
-              <td data-label="Диагностика">2 000 ₽</td>
-              <td data-label="Ремонт">200 ₽</td>
-              <td data-label="Выезд">20 ₽</td>
-          </tr>
-            <tr>
-              <td data-label="Тип услуги">Ремонт стиральных машин</td>
-              <td data-label="Диагностика">3 000 ₽</td>
-              <td data-label="Ремонт">300 ₽</td>
-              <td data-label="Выезд">30 ₽</td>
-          </tr>
-            <tr>
-              <td data-label="Тип услуги">Ремонт посудомоечных машин</td>
-              <td data-label="Диагностика">4 000 ₽</td>
-              <td data-label="Ремонт">400 ₽</td>
-              <td data-label="Выезд">40 ₽</td>
-          </tr>
-            <tr>
-              <td data-label="Тип услуги">Ремонт кофемашин</td>
-              <td data-label="Диагностика">5 000 ₽</td>
-              <td data-label="Ремонт">500 ₽</td>
-              <td data-label="Выезд">50 ₽</td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="price-table__note">Итоговая цена зависит от модели и неисправности. Выезд мастера бесплатный при согласии на ремонт.</p>
-    </div>
-  </section>
 
   <section class="section section--bg">
     <div class="container">
@@ -385,8 +318,6 @@
     </div>
   </div>
 </footer>
-  <script src="assets/vendor/leaflet.js"></script>
-  <script src="assets/zones.js"></script>
   <script src="js/app.js"></script>
   <script src="js/header.js"></script>
   <script src="js/phone-mask.js"></script>
@@ -394,8 +325,7 @@
   <script src="js/char-counter.js"></script>
   <script src="js/captcha.js"></script>
   <script src="js/form.js"></script>
-  <script src="js/zone-map.js"></script>
-  <script src="js/prices-sheet.js"></script>
+  <script src="js/news.js"></script>
   <script src="js/footer.js"></script>
 </body>
 </html>

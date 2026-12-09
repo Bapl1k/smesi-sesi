@@ -1,0 +1,122 @@
+/* ==========================================================================
+   news.css — новости: карточки на главной и список на странице новостей
+   Данные приходят из data/news.json, правки из админки — из localStorage.
+   ========================================================================== */
+
+.news {
+  margin-top: 30px;
+}
+
+.news__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.news__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.news__list {
+  display: grid;
+  gap: 14px;
+}
+
+.news__empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .news__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Карточка */
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.news-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 96px;
+  background: var(--bg);
+  color: var(--muted-2);
+}
+
+.news-card__icon {
+  width: 34px;
+  height: 34px;
+}
+
+.news-card__tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.news-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.news-card__date {
+  color: var(--muted-2);
+  font-size: 0.72rem;
+}
+
+.news-card__title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.news-card__text {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.news-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.news-card__link:hover {
+  color: var(--accent-dark);
+}
+
+/* Полный текст на странице новостей */
+
+.news-card--full .news-card__text {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
