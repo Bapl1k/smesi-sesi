@@ -1,0 +1,61 @@
+/* ==========================================================================
+   cards.css — карточки-блоки
+   Шаги, инфо-карточки, цифры, заглушка фото.
+   ========================================================================== */
+
+/* --- Шаги ---------------------------------------------------------------- */
+
+.steps {
+  display: grid;
+  gap: 16px;
+}
+
+.step-card {
+  padding: 22px 20px;
+  border: 1px solid #e7edf4;
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.step-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.step-card__title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.step-card__text {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .steps--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .steps--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

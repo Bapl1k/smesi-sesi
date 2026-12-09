@@ -1,0 +1,266 @@
+/* ==========================================================================
+   forms.css — форма заявки
+   Поля, счётчики, капча, чекбокс, статусы отправки.
+   ========================================================================== */
+
+/* --- Формы ---------------------------------------------------------------- */
+
+.form-card {
+  padding: 24px 20px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  /* Кнопки «Оставить заявку» ведут на #zayavka: отступ, чтобы карточку
+     не накрывала прилипшая шапка (44 + 68 px на мобильном). */
+  scroll-margin-top: 128px;
+}
+
+/* Переход по кнопке «Оставить заявку» с других страниц ведёт на #zayavka.
+   Карточка коротко подсвечивается бирюзовым и гаснет: человек сразу видит,
+   куда попал, и подсветка не остаётся висеть. Без JS — за это отвечает
+   :target, который включается, пока в адресе есть якорь. */
+.form-card:target {
+  animation: form-flash 1.8s ease-out both;
+}
+
+@keyframes form-flash {
+  0% {
+    background-color: var(--accent-soft);
+    box-shadow: 0 0 0 3px var(--accent), var(--shadow-lg);
+  }
+
+  55% {
+    background-color: var(--accent-soft);
+    box-shadow: 0 0 0 3px var(--accent), var(--shadow-lg);
+  }
+
+  100% {
+    background-color: var(--surface);
+    box-shadow: 0 0 0 0 transparent, var(--shadow-lg);
+  }
+}
+
+.form-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.form-card__sub {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+/* Счётчик символов — в одной строке с подписью поля, чтобы не ломал
+   вертикальный ритм и не отрывался от ошибки валидации. */
+.field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.field__counter {
+  flex: none;
+  color: var(--muted-2);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.field__counter.is-near {
+  color: #c0392b;
+}
+
+.field__label {
+  color: #3d5266;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.field__control {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #d9e1ea;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--navy);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field__control::placeholder {
+  color: #9aa9b8;
+}
+
+.field__control:hover {
+  border-color: #c3cfdb;
+}
+
+.field__control:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(11, 124, 134, 0.15);
+}
+
+/* Поле можно растянуть вручную, но не выше 240 px — иначе оно уезжает
+   за пределы формы и ломает разметку. */
+textarea.field__control {
+  min-height: 88px;
+  max-height: 240px;
+  resize: vertical;
+}
+
+.field__control--short {
+  max-width: 120px;
+}
+
+/* Капча: картинка с кодом и поле ввода в одну строку */
+.captcha {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.captcha__box {
+  position: relative;
+  flex: none;
+  display: block;
+  line-height: 0;
+}
+
+.captcha__image {
+  display: block;
+  width: 150px;
+  height: 52px;
+  border: 1px solid #d9e1ea;
+  border-radius: var(--radius-sm);
+  background: #f4f8fc;
+}
+
+.captcha__refresh {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #d9e1ea;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 43, 70, 0.12);
+}
+
+.captcha__refresh:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.captcha__input {
+  flex: 1;
+  min-width: 0;
+  letter-spacing: 0.06em;
+}
+
+.checkbox {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  flex: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.checkbox a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.field__error {
+  display: none;
+  color: #c0392b;
+  font-size: 0.78rem;
+}
+
+.field.has-error .field__control {
+  border-color: #e08d84;
+}
+
+.field.has-error .field__error {
+  display: block;
+}
+
+.form-note {
+  color: var(--muted-2);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.form-status {
+  display: none;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.form-status.is-visible {
+  display: block;
+}
+
+.form-status--ok {
+  background: var(--accent-soft);
+  color: #08505a;
+  border: 1px solid #bfe0e3;
+}
+
+.form-status--info {
+  background: #eef2f7;
+  color: #3d5266;
+  border: 1px solid #dce3eb;
+}
+
+.form-status--error {
+  background: #fdecea;
+  color: #a3342a;
+  border: 1px solid #f3c6c1;
+}
+
+.form-status b {
+  display: block;
+  font-size: 0.98rem;
+}
+
+/* Карточку формы не растягиваем: она должна быть ровно по содержимому,
+   иначе под кнопкой остаётся пустое белое поле. */
+@media (min-width: 1024px) {
+  .form-card {
+    align-self: start;
+  }
+}

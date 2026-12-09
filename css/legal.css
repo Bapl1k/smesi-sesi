@@ -1,0 +1,84 @@
+/* ==========================================================================
+   legal.css — текстовые страницы
+   Политика ПД, согласие, реквизиты, заметка-заглушка.
+   ========================================================================== */
+
+/* --- Текстовые страницы (политика, реквизиты) ---------------------------- */
+
+.doc {
+  max-width: 760px;
+}
+
+.doc h2 {
+  margin-top: 30px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.doc h2:first-child {
+  margin-top: 0;
+}
+
+.doc p,
+.doc li {
+  color: #3f5468;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.doc p {
+  margin-top: 10px;
+}
+
+.doc ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.doc__note {
+  margin-top: 28px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--accent-soft);
+  color: #2c4a5e;
+  font-size: 0.85rem;
+}
+
+.req-table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.req-table th,
+.req-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 0.88rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.req-table th {
+  width: 42%;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.req-table td {
+  color: var(--navy);
+}
+
+.req-table tr:last-child th,
+.req-table tr:last-child td {
+  border-bottom: 0;
+}

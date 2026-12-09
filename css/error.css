@@ -1,0 +1,42 @@
+/* ==========================================================================
+   error.css — страница 404
+   Крупный номер и кнопки возврата.
+   ========================================================================== */
+
+/* --- 404 ----------------------------------------------------------------- */
+
+.error-page {
+  display: grid;
+  place-items: center;
+  min-height: 62vh;
+  padding-block: 48px;
+  text-align: center;
+}
+
+.error-page__code {
+  color: var(--navy);
+  font-size: clamp(5.5rem, 22vw, 10rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.error-page__title {
+  margin-top: 18px;
+  font-size: clamp(1.3rem, 4.4vw, 1.75rem);
+  font-weight: 700;
+}
+
+.error-page__text {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.error-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 26px;
+}

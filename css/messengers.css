@@ -1,0 +1,44 @@
+/* ==========================================================================
+   messengers.css — кнопки мессенджеров MAX и Telegram
+   MAX — логотип картинкой (assets/max.png), Telegram — официальный SVG.
+   Тач-зона 44×44, сама иконка 32×32. Ссылки пока заглушки (#).
+   ========================================================================== */
+
+.messenger-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* В контактах отступ от подписи — как у телефона, адреса и режима работы. */
+  margin-top: 8px;
+}
+
+.messenger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.messenger:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.messenger__icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* У MAX логотип приходит готовой картинкой: масштабируем без искажений. */
+.messenger--max .messenger__icon {
+  object-fit: contain;
+}
+
+.messenger--tg {
+  color: var(--brand-telegram);
+}

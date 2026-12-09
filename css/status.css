@@ -1,0 +1,154 @@
+/* ==========================================================================
+   status.css — статус ремонта
+   Приёмная квитанция с QR-кодом.
+   ========================================================================== */
+
+/* --- Квитанция ----------------------------------------------------------- */
+
+.receipt-block {
+  margin-top: 36px;
+}
+
+.receipt {
+  position: relative;
+  max-width: 880px;
+  margin-inline: auto;
+  padding: 22px 20px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #dfe5ec;
+  box-shadow: var(--shadow-sm);
+}
+
+.receipt__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #21527a;
+}
+
+.receipt__org {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.receipt__sub {
+  margin-top: 2px;
+  color: #33475b;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.receipt__requisites {
+  color: #33475b;
+  font-size: 0.66rem;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.receipt__body {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.receipt__qr {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.receipt__qr img {
+  width: 118px;
+  height: 118px;
+  border: 1px solid #dfe5ec;
+}
+
+.receipt__qr-text {
+  color: #33475b;
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.receipt__rows {
+  border-top: 1px solid #cfd8e2;
+}
+
+.receipt__row {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  border-bottom: 1px solid #cfd8e2;
+}
+
+.receipt__row dt,
+.receipt__row dd {
+  margin: 0;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+}
+
+.receipt__row dt {
+  border-right: 1px solid #cfd8e2;
+  color: #33475b;
+  font-weight: 600;
+}
+
+.receipt__row dd {
+  color: #33475b;
+}
+
+.receipt__fine {
+  margin-top: 12px;
+  color: #6b7d8f;
+  font-size: 0.6rem;
+  line-height: 1.5;
+}
+
+.receipt__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 16px;
+  color: #33475b;
+  font-size: 0.7rem;
+}
+
+.receipt-caption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .receipt {
+    padding: 28px 32px;
+  }
+
+  .receipt__body {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .receipt__qr {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .receipt__org {
+    font-size: 1.3rem;
+  }
+
+  .receipt__row dt,
+  .receipt__row dd {
+    font-size: 0.78rem;
+    padding: 7px 10px;
+  }
+}
