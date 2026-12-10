@@ -75,9 +75,9 @@ $images  = normalize_images($item ?? []);
           <label class="f__label">Фото</label>
 
           <?php foreach ($images as $img): ?>
-            <div class="current">
+            <div class="current" data-photo-card>
               <img src="../<?= e($img) ?>" alt="">
-              <label><input type="checkbox" name="remove_images[]" value="<?= e($img) ?>"> убрать</label>
+              <button class="current__del" type="button" data-photo-remove="<?= e($img) ?>" aria-label="Удалить фото" title="Удалить фото">×</button>
             </div>
           <?php endforeach; ?>
 
@@ -90,11 +90,10 @@ $images  = normalize_images($item ?? []);
 
         <div class="f">
           <label class="f__label" for="tag">Тег</label>
-          <select class="f__select" id="tag" name="tag">
-            <?php foreach (TAGS as $t): ?>
-              <option value="<?= e($t) ?>"<?= $t === $tag ? ' selected' : '' ?>><?= e($t) ?></option>
-            <?php endforeach; ?>
-          </select>
+          <input class="f__input" id="tag" name="tag" type="text" list="tag-list" maxlength="24" value="<?= e($tag) ?>" placeholder="Например: График">
+          <datalist id="tag-list">
+            <?php foreach (TAGS as $t): ?><option value="<?= e($t) ?>"></option><?php endforeach; ?>
+          </datalist>
         </div>
 
         <div class="f">
@@ -113,6 +112,7 @@ $images  = normalize_images($item ?? []);
           <a class="btn btn--ghost btn--block" href="index.php">Отмена</a>
         </div>
       </div>
+          <div data-photo-removed></div>
     </form>
   </div>
 </div>
@@ -137,5 +137,6 @@ $images  = normalize_images($item ?? []);
 </div>
 
 <script src="assets/preview.js"></script>
+<script src="assets/photos.js"></script>
 </body>
 </html>

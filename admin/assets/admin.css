@@ -177,3 +177,36 @@ tr:last-child td{border-bottom:0}
   width: 100%;
   margin-top: 14px;
 }
+
+/* Фото в редакторе: карточка с крестиком в углу */
+.current {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.current img {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  border-radius: 10px;
+}
+
+.current__del {
+  position: absolute;
+  top: 6px;
+  right: calc(100% - 174px);
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(15, 43, 70, 0.8);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.current__del:hover {
+  background: #c0392b;
+}

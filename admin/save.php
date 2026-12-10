@@ -57,8 +57,12 @@ if ($text === '') {
 if (!valid_date($date)) {
     fail('Укажите корректную дату публикации.');
 }
-if (!in_array($tag, TAGS, true)) {
+$tag = trim((string)preg_replace('/\s+/u', ' ', $tag));
+if ($tag === '') {
     $tag = 'Сервис';
+}
+if (mb_strlen($tag) > 24) {
+    $tag = mb_substr($tag, 0, 24);
 }
 
 $uploads = [];
