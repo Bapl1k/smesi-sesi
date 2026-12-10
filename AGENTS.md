@@ -68,6 +68,9 @@ js/faq.js                      аккордеон FAQ
 assets/                        картинки, иконки, фавикон
 data/news.json                 новости сайта (публичный список)
 uploads/news/                  картинки новостей, загружаются из админки
+serve.cmd                      локальный PHP-сервер + открыть сайт
+tools/php.ini                  шаблон php.ini для локального запуска
+tools/php-setup.md             инструкция по установке PHP
 admin/                         PHP-админка новостей (вне статики, нужен PHP)
   config.php                   логин и PBKDF2-хэш пароля, пути, теги
   lib.php  save.php  edit.php  index.php  login.php  logout.php
@@ -118,10 +121,17 @@ admin/                         PHP-админка новостей (вне ст�
 
 ```bash
 # вариант 1: просто открыть index.html двойным кликом
-# вариант 2: локальный сервер (нужен для Live Server и подобного)
+# вариант 2: локальный сервер без PHP (только вёрстка)
 python -m http.server 8000
 # вариант 3: VS Code → Live Server → Go Live
+# вариант 4: с PHP — нужен для /admin/, запускает serve.cmd в корне
+#            (подробности: tools/php-setup.md)
 ```
+
+Админка работает только на PHP-сервере: Live Server и `npx serve` отдают
+PHP-файлы как текст. Поэтому запускать `serve.cmd`, а открывать
+`http://127.0.0.1:8000/` — не `localhost`: браузер уходит в IPv6 и получает
+`ERR_CONNECTION_REFUSED`.
 
 Перед каждым коммитом проверяем руками (браузер, режим устройства):
 
