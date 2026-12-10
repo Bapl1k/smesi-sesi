@@ -28,3 +28,6 @@ _cr/
 # картинки новостей грузятся на сервер, в git им не место
 uploads/news/*
 !uploads/news/.gitkeep
+
+# счётчик попыток входа пишется на сервере
+admin/data/attempts.json
