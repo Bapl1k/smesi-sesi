@@ -153,7 +153,9 @@ function register_attempt(string $ip): void
 
 function check_password(string $password): bool
 {
-    $hash = hash_pbkdf2('sha256', $password, ADMIN_SALT, ADMIN_ITERATIONS, 32);
+    /* hash_pbkdf2(..., 32) без raw_output возвращает 32 hex-символа (16 байт),
+       а в конфиге лежит 32-байтовый хэш в hex (64 символа). Берём raw и кодируем сами. */
+    $hash = bin2hex(hash_pbkdf2('sha256', $password, ADMIN_SALT, ADMIN_ITERATIONS, 32, true));
     return hash_equals(ADMIN_HASH, $hash);
 }
 
