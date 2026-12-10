@@ -61,9 +61,9 @@ if (!in_array($tag, TAGS, true)) {
     $tag = 'Сервис';
 }
 
-$imagePath = null;
+$uploads = [];
 try {
-    $imagePath = handle_upload($_FILES['image'] ?? []);
+    $uploads = handle_uploads($_FILES['images'] ?? []);
 } catch (RuntimeException $ex) {
     fail($ex->getMessage());
 }
@@ -84,12 +84,9 @@ if ($exists !== null) {
         $items[$index]['status']     = $published ? 'published' : 'draft';
         $items[$index]['updated_at'] = $now;
 
-        if (!empty($_POST['remove_image'])) {
-            $items[$index]['image'] = '';
-        }
-        if ($imagePath !== null) {
-            $items[$index]['image'] = $imagePath;
-        }
+        $final = merge_images($items[$index], (array)($_POST['remove_images'] ?? []), $uploads);
+        $items[$index]['images'] = $final;
+        $items[$index]['image']  = $final[0] ?? '';
         break;
     }
 } else {
@@ -101,7 +98,8 @@ if ($exists !== null) {
         'tag'        => $tag,
         'date'       => $date,
         'status'     => $published ? 'published' : 'draft',
-        'image'      => $imagePath ?? '',
+        'images'     => $uploads,
+        'image'      => $uploads[0] ?? '',
         'created_at' => $now,
         'updated_at' => $now,
     ];

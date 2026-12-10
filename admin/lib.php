@@ -88,6 +88,7 @@ function publish_public(array $items): void
         'tag'      => $i['tag'] ?? '',
         'date'     => $i['date'] ?? '',
         'image'    => $i['image'] ?? '',
+        'images'   => normalize_images($i),
     ], $published);
 
     $dir = dirname(NEWS_PUBLIC_FILE);
@@ -199,4 +200,106 @@ function valid_date(string $date): bool
 {
     $d = DateTime::createFromFormat('Y-m-d', $date);
     return $d !== false && $d->format('Y-m-d') === $date;
+}
+
+/**
+ * Список фото новости. Новое поле images[], старое одиночное image — для совместимости.
+ *
+ * @return string[]
+ */
+function normalize_images(array $item): array
+{
+    $images = $item['images'] ?? [];
+    if (!is_array($images)) {
+        $images = [];
+    }
+    $images = array_values(array_filter(array_map('strval', $images), static fn(string $s): bool => $s !== ''));
+
+    if (!$images && !empty($item['image'])) {
+        $images = [(string)$item['image']];
+    }
+
+    return $images;
+}
+
+/** Удаляет файл из uploads, только если путь действительно ведёт туда. */
+function delete_upload(string $path): void
+{
+    $prefix = UPLOAD_URL . '/';
+    if (strncmp($path, $prefix, strlen($prefix)) !== 0) {
+        return;
+    }
+    $file = dirname(UPLOAD_DIR) . '/' . basename(UPLOAD_DIR) . '/' . basename($path);
+    if (is_file($file)) {
+        @unlink($file);
+    }
+}
+
+/**
+ * Итоговый список фото: оставляем прежние минус удалённые, добавляем новые,
+ * больше MAX_IMAGES не берём.
+ *
+ * @param string[] $remove
+ * @param string[] $uploaded
+ * @return string[]
+ */
+function merge_images(array $item, array $remove, array $uploaded): array
+{
+    $remove = array_map('strval', $remove);
+    $final  = [];
+
+    foreach (normalize_images($item) as $path) {
+        if (in_array($path, $remove, true)) {
+            delete_upload($path);
+            continue;
+        }
+        $final[] = $path;
+    }
+
+    foreach ($uploaded as $path) {
+        if (count($final) >= MAX_IMAGES) {
+            break;
+        }
+        $final[] = $path;
+    }
+
+    return array_slice($final, 0, MAX_IMAGES);
+}
+
+/**
+ * Загрузка нескольких файлов из поля images[].
+ *
+ * @return string[] пути относительно корня сайта
+ */
+function handle_uploads(array $files): array
+{
+    $names = $files['name'] ?? null;
+    if ($names === null) {
+        return [];
+    }
+
+    if (!is_array($names)) {
+        $single = handle_upload($files);
+        return $single === null ? [] : [$single];
+    }
+
+    $result = [];
+    foreach ($names as $index => $name) {
+        if (count($result) >= MAX_IMAGES) {
+            break;
+        }
+        $file = [
+            'name'     => $name,
+            'type'     => $files['type'][$index] ?? '',
+            'tmp_name' => $files['tmp_name'][$index] ?? '',
+            'error'    => $files['error'][$index] ?? UPLOAD_ERR_NO_FILE,
+            'size'     => $files['size'][$index] ?? 0,
+        ];
+        $path = handle_upload($file);
+        if ($path !== null) {
+            $result[] = $path;
+        }
+    }
+
+    return $result;
 }

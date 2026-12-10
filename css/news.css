@@ -48,6 +48,8 @@
   overflow: hidden;
 }
 
+/* Без фото — узкая полоса с иконкой; с фото — блок под размер кадра 16:9,
+   чтобы снимок читался, а не сжимался в полоску. */
 .news-card__media {
   position: relative;
   display: grid;
@@ -55,6 +57,55 @@
   height: 96px;
   background: var(--bg);
   color: var(--muted-2);
+}
+
+.news-card__media:not(.news-card__media--empty) {
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.news-card__slides {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.news-card__track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+
+.news-card__photo {
+  width: 100%;
+  height: 100%;
+  flex: 0 0 100%;
+  object-fit: cover;
+}
+
+/* Точки-индикаторы: видно, что фото несколько */
+.news-card__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.news-card__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 1px rgba(15, 43, 70, 0.25);
+}
+
+.news-card__dot.is-active {
+  background: var(--surface);
 }
 
 .news-card__icon {

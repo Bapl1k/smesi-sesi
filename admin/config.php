@@ -18,6 +18,7 @@ const ATTEMPTS_FILE    = __DIR__ . '/data/attempts.json';
 
 const UPLOAD_DIR  = __DIR__ . '/../uploads/news';
 const UPLOAD_URL  = 'uploads/news';
-const MAX_UPLOAD  = 2097152; // 2 МБ
+const MAX_UPLOAD  = 2097152; // 2 МБ на файл
+const MAX_IMAGES  = 5;       // сколько фото можно приложить к новости // 2 МБ
 
 const TAGS = ['График', 'Советы', 'Сервис', 'Акции'];

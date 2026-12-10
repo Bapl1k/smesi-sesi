@@ -21,6 +21,7 @@ $tag     = (string)($item['tag'] ?? 'Сервис');
 $date    = (string)($item['date'] ?? date('Y-m-d'));
 $status  = (string)($item['status'] ?? 'draft');
 $image   = (string)($item['image'] ?? '');
+$images  = normalize_images($item ?? []);
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -73,15 +74,15 @@ $image   = (string)($item['image'] ?? '');
         <div class="f">
           <label class="f__label">Фото</label>
 
-          <?php if ($image !== ''): ?>
+          <?php foreach ($images as $img): ?>
             <div class="current">
-              <img src="../<?= e($image) ?>" alt="">
-              <label><input type="checkbox" name="remove_image" value="1"> удалить фото</label>
+              <img src="../<?= e($img) ?>" alt="">
+              <label><input type="checkbox" name="remove_images[]" value="<?= e($img) ?>"> убрать</label>
             </div>
-          <?php endif; ?>
+          <?php endforeach; ?>
 
           <div class="drop">
-            <input type="file" name="image" accept="image/jpeg,image/png,image/webp">
+            <input type="file" id="images" name="images[]" accept="image/jpeg,image/png,image/webp" multiple>
             <b>Перетащите фото или нажмите</b>
             <span>JPG, PNG, WebP до 2 МБ</span>
           </div>
@@ -107,6 +108,7 @@ $image   = (string)($item['image'] ?? '');
         </label>
 
         <div class="side-actions">
+          <button class="btn btn--ghost btn--block" type="button" data-pf-open>Предпросмотр</button>
           <button class="btn btn--primary btn--block" type="submit">Сохранить</button>
           <a class="btn btn--ghost btn--block" href="index.php">Отмена</a>
         </div>
@@ -114,5 +116,26 @@ $image   = (string)($item['image'] ?? '');
     </form>
   </div>
 </div>
+
+<div class="pf" id="pf" hidden>
+  <div class="pf__box">
+    <p class="pf__label">Предпросмотр карточки</p>
+
+    <article class="pf__card">
+      <div class="pf__media" id="pf-media"><?php if ($images): ?><img class="pf__photo" src="../<?= e($images[0]) ?>" alt=""><?php endif; ?></div>
+      <div class="pf__body">
+        <span class="pf__tag" id="pf-tag"></span>
+        <p class="pf__date" id="pf-date"></p>
+        <h3 class="pf__title" id="pf-title"></h3>
+        <p class="pf__text" id="pf-subtitle"></p>
+        <p class="pf__text" id="pf-text"></p>
+      </div>
+    </article>
+
+    <button class="btn btn--ghost" type="button" data-pf-close>Закрыть</button>
+  </div>
+</div>
+
+<script src="assets/preview.js"></script>
 </body>
 </html>

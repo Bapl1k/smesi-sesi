@@ -78,3 +78,102 @@ tr:last-child td{border-bottom:0}
   .f__row{grid-template-columns:1fr}
   .head{flex-direction:column;align-items:flex-start;gap:10px}
 }
+
+/* Текст новости: фиксированная высота с ручкой, а не бесконечное поле */
+.f__area {
+  min-height: 160px;
+  max-height: 320px;
+  resize: vertical;
+}
+
+/* Предпросмотр карточки */
+.pf {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 43, 70, 0.55);
+}
+
+.pf[hidden] {
+  display: none;
+}
+
+.pf__box {
+  width: 100%;
+  max-width: 360px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(15, 43, 70, 0.3);
+}
+
+.pf__label {
+  margin-bottom: 12px;
+  color: #5b6b7c;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pf__card {
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 43, 70, 0.08);
+}
+
+.pf__media {
+  height: 140px;
+  background: #f5f7fa;
+}
+
+.pf__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pf__body {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.pf__tag {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e8f3f4;
+  color: #096570;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pf__date {
+  color: #8595a6;
+  font-size: 0.72rem;
+}
+
+.pf__title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pf__text {
+  color: #5b6b7c;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.pf__box .btn {
+  width: 100%;
+  margin-top: 14px;
+}

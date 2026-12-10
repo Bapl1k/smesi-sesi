@@ -59,14 +59,81 @@
     }
   };
 
+  /* Фото новости: новое поле images[], старое одиночное image — для совместимости. */
+  var imagesOf = function (item) {
+    var list = Array.isArray(item.images) ? item.images : [];
+    list = list.filter(function (src) { return typeof src === "string" && src !== ""; });
+    if (!list.length && typeof item.image === "string" && item.image !== "") {
+      list = [item.image];
+    }
+    return list;
+  };
+
+  /* Несколько фото листаются сами: каждые 6 секунд следующее. */
+  var SLIDE_DELAY = 6000;
+
+  var makeSlides = function (images, alt) {
+    var track = document.createElement("div");
+    track.className = "news-card__track";
+
+    images.forEach(function (src) {
+      var img = document.createElement("img");
+      img.className = "news-card__photo";
+      img.src = src;
+      img.alt = alt;
+      img.loading = "lazy";
+      track.appendChild(img);
+    });
+
+    if (images.length < 2) {
+      return track;
+    }
+
+    var dots = document.createElement("div");
+    dots.className = "news-card__dots";
+
+    var dotNodes = images.map(function () {
+      var dot = document.createElement("span");
+      dot.className = "news-card__dot";
+      dots.appendChild(dot);
+      return dot;
+    });
+
+    var index = 0;
+    var paint = function () {
+      track.style.transform = "translateX(-" + index * 100 + "%)";
+      dotNodes.forEach(function (dot, i) {
+        dot.classList.toggle("is-active", i === index);
+      });
+    };
+
+    paint();
+    window.setInterval(function () {
+      index = (index + 1) % images.length;
+      paint();
+    }, SLIDE_DELAY);
+
+    var box = document.createElement("div");
+    box.className = "news-card__slides";
+    box.appendChild(track);
+    box.appendChild(dots);
+    return box;
+  };
+
   var buildCard = function (item, linkPrefix) {
     var card = document.createElement("article");
     card.className = linkPrefix ? "news-card" : "news-card news-card--full";
     if (item.id) card.id = item.id;
 
+    var images = imagesOf(item);
     var media = document.createElement("div");
-    media.className = "news-card__media";
-    media.appendChild(makeIcon(item.tag));
+    media.className = "news-card__media" + (images.length ? "" : " news-card__media--empty");
+
+    if (images.length) {
+      media.appendChild(makeSlides(images, item.title || ""));
+    } else {
+      media.appendChild(makeIcon(item.tag));
+    }
 
     var tag = document.createElement("span");
     tag.className = "news-card__tag";

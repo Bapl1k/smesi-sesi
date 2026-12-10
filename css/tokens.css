@@ -22,6 +22,9 @@
   --brand-max-2: #2b7bff;
   --brand-telegram: #26a5e4;
 
+  /* Ошибки и акценты, которые просят заказчик (рамка QR) */
+  --danger: #c0392b;
+
   --hero-1: #e9f2fa;
   --hero-2: #deebf8;
 
